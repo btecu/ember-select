@@ -655,17 +655,15 @@ module('Integration | Component | select-dropdown', function (hooks) {
       setComponentTemplate(
         hbs`
           {{#each this.options as |option|}}
-            {{#if option.isVisible}}
-              <span
-                class="es-option {{if option.isSelected "es-highlight"}}"
-                data-hint={{option.content.hint}}
-                {{on "click" (fn this.select option)}}
-                {{on "mousedown" this.mouseDown}}
-                {{on "mouseenter" (fn this.hover option)}}
-              >
-                {{~option.name~}}
-              </span>
-            {{/if}}
+            <span
+              class="es-option {{if (this.isSelected option) "es-highlight"}}"
+              data-hint={{option.content.hint}}
+              {{on "click" (fn this.select option)}}
+              {{on "mousedown" this.mouseDown}}
+              {{on "mouseenter" (fn this.hover option)}}
+            >
+              {{~option.name~}}
+            </span>
           {{/each}}
         `,
         HintDropdown,
@@ -684,8 +682,8 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       await fillIn('input', 't');
 
-      assert.deepEqual(options(), ['Two', 'Three'], '`option.isVisible` and `option.name`');
-      assert.deepEqual(highlighted(), ['Two'], '`option.isSelected`');
+      assert.deepEqual(options(), ['Two', 'Three'], '`this.options` and `option.name`');
+      assert.deepEqual(highlighted(), ['Two'], '`this.isSelected`');
       assert.dom('.es-options .es-option:first-child').hasAttribute('data-hint', 'dos', '`option.content`');
 
       await triggerEvent(findOption('Three'), 'mouseenter');

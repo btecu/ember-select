@@ -2,13 +2,12 @@ import Component from '@glimmer/component';
 import { cached, tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { next } from '@ember/runloop';
-import { isEmpty, isNone, isPresent } from '@ember/utils';
 
 import { buildTree } from '../utils/tree.js';
 import { bringInView } from '../utils/view.js';
 
 export default class SelectDropdownComponent extends Component {
-  @tracked selected = null;
+  @tracked highlight = null;
 
   constructor() {
     super(...arguments);
@@ -27,23 +26,61 @@ export default class SelectDropdownComponent extends Component {
     return buildTree(this.args.model, options);
   }
 
-  @cached
-  get options() {
-    if (this.args.shouldFilter) {
-      this.filterModel(this.list);
-    }
-
+  // Nodes that can be selected
+  get nodes() {
     return this.list;
   }
 
-  @action
-  hover(node) {
-    if (this.selected?.isSelected === true) {
-      this.selected.set('isSelected', false);
+  /*
+   * Filter out existing selections.
+   * Keep everything if no search, otherwise only what matches.
+   */
+  @cached
+  get options() {
+    let { shouldFilter, values } = this.args;
+    let options = [];
+
+    for (let node of this.nodes) {
+      let isChosen = shouldFilter && values?.includes(node.content);
+      let isMatch = !this.query || node.name.toString().toLowerCase().includes(this.query);
+
+      if (!isChosen && isMatch) {
+        options.push(node);
+      }
     }
 
+    return options;
+  }
+
+  get query() {
+    let { shouldFilter, token } = this.args;
+
+    return shouldFilter && token ? token.toLowerCase() : '';
+  }
+
+  get selected() {
+    let { highlight, options } = this;
+
+    // A highlight only lasts until the options change
+    if (highlight?.options === options) {
+      return highlight.node;
+    }
+
+    // Searching highlights the first match, unless free text is as good as a match
+    let hasQuery = this.query.trim() !== '';
+
+    return hasQuery && !this.args.freeText ? options.at(0) : undefined;
+  }
+
+  set selected(node) {
+    this.highlight = { node, options: this.options };
+  }
+
+  isSelected = (node) => node === this.selected;
+
+  @action
+  hover(node) {
     this.selected = node;
-    node.set('isSelected', true);
   }
 
   // Prevent event bubbling up
@@ -57,113 +94,40 @@ export default class SelectDropdownComponent extends Component {
     this.args.onSelect(node.content ?? node.id, true);
   }
 
-  /*
-   * Filter out existing selections.
-   * Mark everything visible if no search, otherwise update visiblity.
-   */
-  filterModel(list) {
-    let token = this.args.token;
-
-    // Reset all selection and visibility states
-    for (let element of list) {
-      if (element.isSelected) {
-        element.set('isSelected', false);
-      }
-
-      if (element.isVisible) {
-        element.set('isVisible', false);
-      }
-    }
-
-    if (this.args.values?.length > 0) {
-      list = list.filter((x) => !this.args.values.includes(x.content));
-    }
-
-    if (isEmpty(token)) {
-      for (let element of list.filter((x) => !x.isVisible)) {
-        element.set('isVisible', true);
-      }
-    } else {
-      token = typeof token === 'string' ? token.toLowerCase() : token;
-      this.setVisibility(list, token);
-    }
-
-    // Mark first visible element as selected
-    if (!this.args.freeText && isPresent(token) && list.some((x) => x.isVisible)) {
-      let [firstVisible] = list.filter((x) => x.isVisible);
-      firstVisible.set('isSelected', true);
-      this.selected = firstVisible;
-    } else {
-      this.selected = null;
-    }
-  }
-
   keys(event) {
     switch (event.key) {
       case 'Tab':
       case 'Enter':
-        this.tabEnterKeys(this.selected);
+        if (this.selected) {
+          this.select(this.selected);
+        } else if (this.args.freeText) {
+          this.args.onSelect(this.args.token, false);
+        }
+
         break;
 
       case 'ArrowUp':
       case 'ArrowDown':
-        this.upDownKeys(this.selected, event);
+        this.move(event.key);
         break;
     }
   }
 
-  move(list, selected, direction) {
-    if (isPresent(selected)) {
-      selected.set('isSelected', false);
-    }
-
-    if (isEmpty(list)) {
+  move(direction) {
+    if (this.options.length === 0) {
       return;
     }
 
-    let index = list.indexOf(selected);
-    let node;
+    let index = this.options.indexOf(this.selected);
 
     if (direction === 'ArrowUp') {
-      if (index !== -1) {
-        node = list.at(index - 1);
-      }
-
-      if (isNone(node)) {
-        node = list.at(-1);
-      }
-    } else if (direction === 'ArrowDown') {
-      if (index !== -1) {
-        node = list.at(index + 1);
-      }
-
-      if (isNone(node)) {
-        node = list.at(0);
-      }
+      // The option before, wrapping around to the last one
+      this.selected = this.options.at(index > 0 ? index - 1 : -1);
+    } else {
+      // The option after, wrapping around to the first one
+      this.selected = this.options.at(index + 1) ?? this.options.at(0);
     }
-
-    this.selected = node;
-    node.set('isSelected', true);
 
     next(this, bringInView, '.es-options', '.es-highlight');
-  }
-
-  setVisibility(list, token) {
-    for (let element of list.filter((x) => x.name.toString().toLowerCase().includes(token))) {
-      element.set('isVisible', true);
-    }
-  }
-
-  tabEnterKeys(selected) {
-    if (selected && this.list.includes(selected)) {
-      this.select(selected);
-    } else if (this.args.freeText) {
-      this.args.onSelect(this.args.token, false);
-    }
-  }
-
-  upDownKeys(selected, event) {
-    let list = this.list.filter((x) => x.isVisible);
-    this.move(list, selected, event.key);
   }
 }

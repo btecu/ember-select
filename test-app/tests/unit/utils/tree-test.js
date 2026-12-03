@@ -1,5 +1,4 @@
-import { get } from '@ember/object';
-import { buildFlatList, buildTree, getDescendents } from 'ember-select/utils/tree';
+import { buildFlatList, buildTree, getDescendants } from 'ember-select/utils/tree';
 import { module, test } from 'qunit';
 
 const keys = { labelKey: 'label', valueKey: 'value' };
@@ -7,11 +6,6 @@ const keys = { labelKey: 'label', valueKey: 'value' };
 // A plain copy of a node, with only what these tests compare
 function describe({ id, name, children = [] }) {
   return children.length > 0 ? { id, name, children: children.map(describe) } : { id, name };
-}
-
-// Anything a node does not define itself is only reachable through `get` for as long as it is an `ObjectProxy`
-function read(node, key) {
-  return get(node, key);
 }
 
 module('Unit | Utility | tree', function () {
@@ -163,7 +157,7 @@ module('Unit | Utility | tree', function () {
         { id: 1, name: 'Vegetable', children: [{ id: 111, name: 'Cucumber' }] },
       ]);
 
-      assert.strictEqual(read(banana, 'parentId'), 0, 'An option knows its parent');
+      assert.strictEqual(banana.parentId, 0, 'An option knows its parent');
       assert.strictEqual(lemon.content, model.at(2), 'An option keeps the original object');
     });
 
@@ -242,7 +236,7 @@ module('Unit | Utility | tree', function () {
     });
   });
 
-  module('getDescendents', function () {
+  module('getDescendants', function () {
     test('it flattens a tree depth first', function (assert) {
       assert.expect(2);
 
@@ -256,11 +250,11 @@ module('Unit | Utility | tree', function () {
 
       let tree = buildTree(model, keys);
       let banana = tree.at(0).children.at(0);
-      let descendents = getDescendents(tree);
-      let names = descendents.map((x) => x.name);
+      let descendants = getDescendants(tree);
+      let names = descendants.map((x) => x.name);
 
       assert.deepEqual(names, ['Fruit', 'Banana', 'Lemon', 'Vegetable', 'Cucumber']);
-      assert.strictEqual(descendents.at(1), banana, 'The same nodes are returned, not copies');
+      assert.strictEqual(descendants.at(1), banana, 'The same nodes are returned, not copies');
     });
   });
 });

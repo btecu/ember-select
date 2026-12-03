@@ -1,20 +1,10 @@
-import { A } from '@ember/array';
 import { get } from '@ember/object';
-import ObjectProxy from '@ember/object/proxy';
-import { isPresent, isEmpty } from '@ember/utils';
 
-// Builds a list of proxies from a model of values
+import { isBlank } from './blank.js';
+
+// Builds a list of nodes from a model of values
 export function buildFlatList(model) {
-  let list = model.map((node) =>
-    ObjectProxy.create({
-      id: node,
-      name: node,
-      isSelected: false,
-      isVisible: true,
-    }),
-  );
-
-  return A(list);
+  return model.map((value) => ({ id: value, name: value, children: [] }));
 }
 
 /* Build a tree (nested objects) from a plain array
@@ -24,70 +14,54 @@ export function buildFlatList(model) {
  * passed for `id` and `labelKey` for `name`.
  * If the model is flat, it will return a list.
  */
-export function buildTree(model, options) {
+export function buildTree(model, { labelKey = 'name', valueKey = 'id' } = {}) {
   let tree = {};
-  let roots = A();
+  let roots = [];
 
-  if (isEmpty(model)) {
+  if (!model?.length) {
     return roots;
   }
 
-  let element = model[0] || get(model, 'firstObject');
-  if (typeof element !== 'object') {
+  if (typeof model.at(0) !== 'object') {
     // Not a model of objects, hence it should be a flat list
     return buildFlatList(model);
   }
 
-  // Add all nodes to tree
-  model.forEach((node) => {
-    let child = {
-      content: node,
-      children: A(),
-      isSelected: false,
-      isVisible: true,
+  // Add all nodes to tree, wrapping the options to keep the model intact
+  for (let option of model) {
+    let id = get(option, valueKey);
+
+    tree[id] = {
+      id,
+      name: get(option, labelKey),
+      parentId: get(option, 'parentId'),
+      content: option,
+      children: [],
     };
-
-    // Alternative name for `id`
-    if (options.valueKey) {
-      child.id = get(node, options.valueKey);
-    }
-
-    // Alternative name for `name`
-    if (options.labelKey) {
-      child.name = get(node, options.labelKey);
-    }
-
-    // Decide if node is expanded
-    if (isPresent(options.isExpanded)) {
-      child.isExpanded = options.isExpanded;
-    }
-
-    // Proxy options to keep model intact
-    tree[get(child, 'id')] = ObjectProxy.create(child);
-  });
+  }
 
   // Connect all children to their parent
-  model.forEach((node) => {
-    let child = tree[get(node, options.valueKey || 'id')];
-    let parent = get(node, 'parentId');
+  for (let option of model) {
+    let child = tree[get(option, valueKey)];
 
-    if (isEmpty(parent)) {
+    if (isBlank(child.parentId)) {
       roots.push(child);
     } else {
-      tree[parent].children.push(child);
+      tree[child.parentId].children.push(child);
     }
-  });
+  }
 
   return roots;
 }
 
-export function getDescendents(tree) {
-  let descendents = A();
+export function getDescendants(tree) {
+  let descendants = [];
 
-  tree.forEach((node) => {
-    descendents.pushObject(node);
-    descendents.pushObjects(getDescendents(node.children));
-  });
+  for (let node of tree) {
+    let children = getDescendants(node.children);
 
-  return descendents;
+    descendants.push(node, ...children);
+  }
+
+  return descendants;
 }
