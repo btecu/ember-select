@@ -795,6 +795,30 @@ module('Integration | Component | x-select', function (hooks) {
         .hasClass('es-highlight', 'First option active after ArrowDown from last');
     });
 
+    test('Arrows navigate away from an option with a `size` of 0', async function (assert) {
+      assert.expect(3);
+
+      this.set('model', [
+        { value: 's', label: 'Small', size: 0 },
+        { value: 'm', label: 'Medium', size: 1 },
+        { value: 'l', label: 'Large', size: 2 },
+      ]);
+
+      await render(hbs`<XSelect @model={{this.model}} />`);
+      await click('.es-arrow');
+
+      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+
+      assert.dom('.es-options .es-option:nth-child(1)').hasClass('es-highlight', 'First option active after ArrowDown');
+
+      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+
+      assert.dom('.es-options .es-option:nth-child(1)').doesNotHaveClass('es-highlight', 'First option inactive');
+      assert
+        .dom('.es-options .es-option:nth-child(2)')
+        .hasClass('es-highlight', 'Second option active after ArrowDown');
+    });
+
     test('Enter selects highlighted option', async function (assert) {
       assert.expect(2);
 
