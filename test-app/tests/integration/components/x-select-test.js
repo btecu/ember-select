@@ -1161,6 +1161,26 @@ module('Integration | Component | x-select', function (hooks) {
 
       assert.dom('input').hasValue('Azul', 'Input shows the selected existing value');
     });
+
+    test('keeps the value and the focus when tabbing into the input', async function (assert) {
+      assert.expect(3);
+
+      this.set('model', FlatModel);
+      this.set('value', 'Beige');
+
+      await render(hbs`
+        <button type="button">Before</button>
+        <XSelect @freeText={{true}} @model={{this.model}} @value={{this.value}} />
+      `);
+
+      assert.dom('input').hasValue('Beige');
+
+      await focus('button');
+      await tab();
+
+      assert.dom('input').isFocused('Input is focused after Tab');
+      assert.dom('input').hasValue('Beige', 'Input keeps its value after Tab');
+    });
   });
 
   module('required', function () {
