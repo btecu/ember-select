@@ -861,6 +861,20 @@ module('Integration | Component | x-select', function (hooks) {
       assert.dom('.es-selections span:nth-child(2) [data-test-label]').hasText('Seat');
     });
 
+    test('hides pre-selected flat values from the dropdown', async function (assert) {
+      assert.expect(3);
+
+      this.set('model', FlatModel);
+      this.set('values', ['Azul', 'Rojo']);
+
+      await render(hbs`<XSelect @model={{this.model}} @values={{this.values}} />`);
+      await click('.es-arrow');
+
+      assert.dom('.es-options .es-option').exists({ count: 6 }, 'Dropdown shows only the options left');
+      assert.dom('.es-options .es-option:nth-child(2)').hasText('Blanco', 'Azul is not listed again');
+      assert.dom('.es-options .es-option:nth-child(5)').hasText('Rosa', 'Rojo is not listed again');
+    });
+
     test('selects multiple options', async function (assert) {
       assert.expect(6);
 
