@@ -1008,6 +1008,29 @@ module('Integration | Component | x-select', function (hooks) {
       assert.deepEqual(this.values, ['Azul'], 'Values array updated after backspace');
     });
 
+    test('keeps the last option when backspace deletes the last character of the search', async function (assert) {
+      assert.expect(2);
+
+      this.set('model', FlatModel);
+      this.set('values', ['Azul', 'Verde']);
+      this.set('onRemove', (option) => {
+        let values = this.values.filter((x) => x !== option);
+        this.set('values', values);
+      });
+
+      await render(hbs`<XSelect @model={{this.model}} @values={{this.values}} @onRemove={{this.onRemove}} />`);
+
+      await fillIn('input', 'r');
+
+      // The character is deleted before the key is released
+      await triggerKeyEvent('input', 'keydown', 'Backspace');
+      await fillIn('input', '');
+      await triggerKeyEvent('input', 'keyup', 'Backspace');
+
+      assert.dom('.es-selections > span').exists({ count: 2 }, 'Both options remain after backspace');
+      assert.deepEqual(this.values, ['Azul', 'Verde'], 'Values array unchanged after backspace');
+    });
+
     test('creates new options and calls `onCreate`', async function (assert) {
       assert.expect(7);
 
