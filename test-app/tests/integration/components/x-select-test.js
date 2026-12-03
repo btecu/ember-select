@@ -828,6 +828,27 @@ module('Integration | Component | x-select', function (hooks) {
 
       assert.dom('.es-options').doesNotExist('Dropdown is closed after Escape');
     });
+
+    test('Escape clears the search and closes dropdown when `onSelect` is not set', async function (assert) {
+      assert.expect(4);
+
+      this.set('model', FlatModel);
+
+      await render(hbs`<XSelect @model={{this.model}} />`);
+
+      await fillIn('input', 'az');
+
+      assert.dom('.es-options .es-option').hasClass('es-highlight', 'First match is highlighted');
+
+      await triggerKeyEvent('input', 'keyup', 'Escape');
+
+      assert.dom('input').hasValue('', 'Search is cleared');
+      assert.dom('.es-options').doesNotExist('Dropdown is closed after Escape');
+
+      await triggerKeyEvent('input', 'keyup', 'Enter');
+
+      assert.dom('input').hasValue('', 'Highlighted option is not selected');
+    });
   });
 
   module('multiple', function () {
