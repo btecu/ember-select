@@ -225,7 +225,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     assert.dom('.es-options').doesNotExist('Dropdown is initially closed');
 
-    await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+    await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
     assert.dom('.es-options').doesNotExist('Dropdown stays closed after down arrow when disabled');
   });
@@ -363,7 +363,7 @@ module('Integration | Component | x-select', function (hooks) {
     await focus('input');
     assert.dom('.es-options').doesNotExist('Dropdown initially closed');
 
-    await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+    await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
     assert.dom('.es-options').exists('Dropdown opens on down arrow when input is focused');
   });
@@ -519,7 +519,7 @@ module('Integration | Component | x-select', function (hooks) {
     assert.dom('.es-options .es-option:nth-child(2)').hasClass('es-highlight');
 
     await fillIn('input', '');
-    await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+    await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
     assert.dom('.es-options .es-option:first-child').hasClass('es-highlight');
   });
@@ -765,30 +765,30 @@ module('Integration | Component | x-select', function (hooks) {
 
       assert.dom('.es-options .es-option .es-highlight').doesNotExist('No option initially active');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
       assert.dom('.es-options .es-option:nth-child(1)').hasClass('es-highlight', 'First option active after ArrowDown');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
       assert.dom('.es-options .es-option:nth-child(1)').doesNotHaveClass('es-highlight', 'First option inactive');
       assert
         .dom('.es-options .es-option:nth-child(2)')
         .hasClass('es-highlight', 'Second option active after ArrowDown');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
 
       assert.dom('.es-options .es-option:nth-child(1)').hasClass('es-highlight', 'First option active after ArrowUp');
       assert.dom('.es-options .es-option:nth-child(2)').doesNotHaveClass('es-highlight', 'Second option inactive');
 
       // Test wrapping around
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
 
       assert
         .dom('.es-options .es-option:last-child')
         .hasClass('es-highlight', 'Last option active after ArrowUp from first');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
       assert
         .dom('.es-options .es-option:first-child')
@@ -807,11 +807,11 @@ module('Integration | Component | x-select', function (hooks) {
       await render(hbs`<XSelect @model={{this.model}} />`);
       await click('.es-arrow');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
       assert.dom('.es-options .es-option:nth-child(1)').hasClass('es-highlight', 'First option active after ArrowDown');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
       assert.dom('.es-options .es-option:nth-child(1)').doesNotHaveClass('es-highlight', 'First option inactive');
       assert
@@ -831,9 +831,9 @@ module('Integration | Component | x-select', function (hooks) {
 
       await click('.es-arrow');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown'); // Highlight first option (Amarillo)
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown'); // Highlight second option (Azul)
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown'); // Highlight first option (Amarillo)
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown'); // Highlight second option (Azul)
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.dom('input').hasValue('Azul', 'Input value updated after Enter');
     });
@@ -850,8 +850,8 @@ module('Integration | Component | x-select', function (hooks) {
 
       await click('.es-arrow');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown'); // Highlight first option (Amarillo)
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown'); // Highlight second option (Azul)
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown'); // Highlight first option (Amarillo)
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown'); // Highlight second option (Azul)
       await tab();
 
       assert.dom('input').hasValue('Azul', 'Input value updated after Tab');
@@ -867,7 +867,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       assert.dom('.es-options').exists('Dropdown is open');
 
-      await triggerKeyEvent('input', 'keyup', 'Escape');
+      await triggerKeyEvent('input', 'keydown', 'Escape');
 
       assert.dom('.es-options').doesNotExist('Dropdown is closed after Escape');
     });
@@ -883,12 +883,12 @@ module('Integration | Component | x-select', function (hooks) {
 
       assert.dom('.es-options .es-option').hasClass('es-highlight', 'First match is highlighted');
 
-      await triggerKeyEvent('input', 'keyup', 'Escape');
+      await triggerKeyEvent('input', 'keydown', 'Escape');
 
       assert.dom('input').hasValue('', 'Search is cleared');
       assert.dom('.es-options').doesNotExist('Dropdown is closed after Escape');
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.dom('input').hasValue('', 'Highlighted option is not selected');
     });
@@ -1020,7 +1020,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       assert.dom('.es-selections > span').exists({ count: 2 });
 
-      await triggerKeyEvent('input', 'keyup', 'Backspace');
+      await triggerKeyEvent('input', 'keydown', 'Backspace');
 
       assert.dom('.es-selections > span').exists({ count: 1 }, 'One option remains after backspace');
       assert.dom('.es-selections span [data-test-label]').hasText('Azul');
@@ -1040,11 +1040,7 @@ module('Integration | Component | x-select', function (hooks) {
       await render(hbs`<XSelect @model={{this.model}} @values={{this.values}} @onRemove={{this.onRemove}} />`);
 
       await fillIn('input', 'r');
-
-      // The character is deleted before the key is released
       await triggerKeyEvent('input', 'keydown', 'Backspace');
-      await fillIn('input', '');
-      await triggerKeyEvent('input', 'keyup', 'Backspace');
 
       assert.dom('.es-selections > span').exists({ count: 2 }, 'Both options remain after backspace');
       assert.deepEqual(this.values, ['Azul', 'Verde'], 'Values array unchanged after backspace');
@@ -1069,10 +1065,10 @@ module('Integration | Component | x-select', function (hooks) {
       assert.dom('.es-selections > span').exists({ count: 1 });
 
       await fillIn('input', 'Marrón');
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       await fillIn('input', 'Dorado');
-      await triggerKeyEvent('input', 'keyup', 'Tab');
+      await triggerKeyEvent('input', 'keydown', 'Tab');
 
       assert.dom('.es-selections > span').exists({ count: 3 }, 'New value is rendered');
       assert.dom('.es-selections span:nth-child(2) [data-test-label]').hasText('Marrón');
@@ -1092,7 +1088,7 @@ module('Integration | Component | x-select', function (hooks) {
       await render(hbs`<XSelect @model={{this.model}} @values={{this.values}} @onClear={{this.onClear}} />`);
 
       await fillIn('input', 'Gris');
-      await triggerKeyEvent('input', 'keyup', 'Escape');
+      await triggerKeyEvent('input', 'keydown', 'Escape');
     });
   });
 
@@ -1114,7 +1110,7 @@ module('Integration | Component | x-select', function (hooks) {
       );
 
       await fillIn('input', customOption);
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.dom('input').hasValue(customOption);
     });
@@ -1156,8 +1152,8 @@ module('Integration | Component | x-select', function (hooks) {
       );
 
       await fillIn('input', 'Azu');
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.dom('input').hasValue('Azul', 'Input shows the selected existing value');
     });
@@ -1179,6 +1175,25 @@ module('Integration | Component | x-select', function (hooks) {
       await tab();
 
       assert.dom('input').isFocused('Input is focused after Tab');
+      assert.dom('input').hasValue('Beige', 'Input keeps its value after Tab');
+    });
+
+    test('keeps the value when nothing was typed before Enter or Tab', async function (assert) {
+      assert.expect(2);
+
+      this.set('model', FlatModel);
+      this.set('value', 'Beige');
+
+      await render(hbs`<XSelect @freeText={{true}} @model={{this.model}} @value={{this.value}} />`);
+
+      await focus('input');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+
+      assert.dom('input').hasValue('Beige', 'Input keeps its value after Enter');
+
+      await focus('input');
+      await tab();
+
       assert.dom('input').hasValue('Beige', 'Input keeps its value after Tab');
     });
   });
@@ -1398,9 +1413,9 @@ module('Integration | Component | x-select', function (hooks) {
 
       await click('.es-arrow');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.dom('input').hasValue(GroupModel.at(2).label, 'Input value matches selected option from first group');
     });
@@ -1419,7 +1434,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       // Navigate through first group and into second group
       for (let i = 1; i < index; i++) {
-        await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+        await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       }
 
       assert
@@ -1484,7 +1499,7 @@ module('Integration | Component | x-select', function (hooks) {
       assert.dom('.es-options .es-option').hasText('Banana');
       assert.dom('.es-options .es-option').hasClass('es-highlight', 'First match is highlighted');
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.dom('input').hasValue('Banana', 'Input updates with the highlighted option label');
     });

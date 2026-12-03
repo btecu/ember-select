@@ -91,7 +91,7 @@ export default class SelectDropdownComponent extends Component {
 
   @action
   select(node) {
-    this.args.onSelect(node.content ?? node.id, true);
+    this.args.onSelect(node.content, true);
   }
 
   keys(event) {

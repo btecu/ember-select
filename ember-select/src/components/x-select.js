@@ -161,7 +161,7 @@ export default class SelectComponent extends Component {
   }
 
   @action
-  keypress(event) {
+  keydown(event) {
     switch (event.key) {
       case 'Backspace': {
         if (this.hasValues && this.token === '') {
@@ -221,6 +221,11 @@ export default class SelectComponent extends Component {
 
   @action
   select(option, selected) {
+    // Nothing was picked, nor typed
+    if (!selected && !this.isDirty) {
+      return;
+    }
+
     let allowNew = Boolean(this.args.onCreate);
     let isNew = !selected && this.args.freeText && this.isDirty;
     let valid = !isBlank(option);
@@ -301,9 +306,13 @@ export default class SelectComponent extends Component {
       }
     }
 
-    if (notify && this.args.onSelect) {
-      this.args.onSelect(value, option, selected);
-      this.shouldOpen = false;
+    if (notify) {
+      this.args.onSelect?.(value, option, selected);
+
+      // Stay open for further selections
+      if (!this.isMultiple) {
+        this.shouldOpen = false;
+      }
     }
   }
 }
