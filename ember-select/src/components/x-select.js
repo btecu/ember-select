@@ -3,8 +3,8 @@ import { action, get } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { tracked } from '@glimmer/tracking';
 import { next } from '@ember/runloop';
-import { isBlank, isPresent } from '@ember/utils';
 import SelectDropdown from './select-dropdown.js';
+import { isBlank } from '../utils/blank.js';
 import '../css/x-select.css';
 
 export default class SelectComponent extends Component {
@@ -37,7 +37,7 @@ export default class SelectComponent extends Component {
   }
 
   get hasChanged() {
-    if (isPresent(this.token) && isPresent(this.args.value)) {
+    if (this.hasInput && this.hasValue) {
       let { label } = this.retrieveOption(this.args.value);
 
       return this.token !== label;
@@ -51,19 +51,19 @@ export default class SelectComponent extends Component {
   }
 
   get hasInput() {
-    return isPresent(this.token);
+    return !isBlank(this.token);
   }
 
   get hasModel() {
-    return isPresent(this.args.model);
+    return this.args.model?.length > 0;
   }
 
   get hasValue() {
-    return isPresent(this.args.value);
+    return !isBlank(this.args.value);
   }
 
   get hasValues() {
-    return isPresent(this.args.values);
+    return this.args.values?.length > 0;
   }
 
   get input() {
@@ -91,7 +91,7 @@ export default class SelectComponent extends Component {
   constructor() {
     super(...arguments);
 
-    if (isPresent(this.args.value)) {
+    if (this.hasValue) {
       next(this, () => this.setOption(this.args.value));
     }
   }
@@ -125,7 +125,7 @@ export default class SelectComponent extends Component {
       this.args.onChange(query);
     }
 
-    if (isPresent(query)) {
+    if (this.hasInput) {
       this.open();
     }
   }
@@ -164,7 +164,7 @@ export default class SelectComponent extends Component {
   keypress(event) {
     switch (event.key) {
       case 'Backspace': {
-        if (isPresent(this.args.values) && this.token === '') {
+        if (this.hasValues && this.token === '') {
           let last = this.args.values.at(-1);
           this.args.onRemove?.(last);
           event.preventDefault();
@@ -221,9 +221,9 @@ export default class SelectComponent extends Component {
 
   @action
   select(option, selected) {
-    let allowNew = isPresent(this.args.onCreate);
+    let allowNew = Boolean(this.args.onCreate);
     let isNew = !selected && this.args.freeText && this.isDirty;
-    let valid = isPresent(option);
+    let valid = !isBlank(option);
 
     /*
      * Notify when option is either
@@ -268,7 +268,7 @@ export default class SelectComponent extends Component {
     } else if (typeof option === 'object') {
       label = get(option, this.labelKey);
       value = get(option, this.valueKey);
-    } else if (isPresent(this.args.model) && typeof this.args.model.at(0) === 'object') {
+    } else if (this.hasModel && typeof this.args.model.at(0) === 'object') {
       option = this.args.model.filter((x) => get(x, this.valueKey) === option).shift();
 
       if (option) {

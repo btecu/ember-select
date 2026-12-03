@@ -1,10 +1,9 @@
 {{#each this.options as |option|}}
-  {{#if option.isVisible}}
-    <SelectDropdownOption
-      @model={{option}}
-      {{on "click" (fn this.select option)}}
-      {{on "mousedown" this.mouseDown}}
-      {{on "mouseenter" (fn this.hover option)}}
-    />
-  {{/if}}
+  <SelectDropdownOption
+    @model={{option}}
+    @isSelected={{this.isSelected option}}
+    {{on "click" (fn this.select option)}}
+    {{on "mousedown" this.mouseDown}}
+    {{on "mouseenter" (fn this.hover option)}}
+  />
 {{/each}}

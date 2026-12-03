@@ -115,7 +115,7 @@ Fired when the input was cleared.
 Useful when `multiple` is enabled.
 
 #### onCreate(option)
-Avaliable when `multiple` is enabled.  
+Available when `multiple` is enabled.  
 Fired when a new option was created.  
 *Note*: Setting this will allow the creation of new options.
 
