@@ -838,6 +838,25 @@ module('Integration | Component | x-select', function (hooks) {
       assert.dom('input').hasValue('Azul', 'Input value updated after Enter');
     });
 
+    test('Tab selects highlighted option', async function (assert) {
+      assert.expect(2);
+
+      this.set('model', FlatModel);
+      this.set('onSelect', (value) => {
+        assert.strictEqual(value, 'Azul', 'onSelect called with correct value on Tab');
+      });
+
+      await render(hbs`<XSelect @model={{this.model}} @onSelect={{this.onSelect}} />`);
+
+      await click('.es-arrow');
+
+      await triggerKeyEvent('input', 'keyup', 'ArrowDown'); // Highlight first option (Amarillo)
+      await triggerKeyEvent('input', 'keyup', 'ArrowDown'); // Highlight second option (Azul)
+      await tab();
+
+      assert.dom('input').hasValue('Azul', 'Input value updated after Tab');
+    });
+
     test('Escape closes dropdown', async function (assert) {
       assert.expect(2);
 
