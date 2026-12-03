@@ -1325,6 +1325,31 @@ module('Integration | Component | x-select', function (hooks) {
       assert.dom('.es-options .es-groups:nth-child(1) .es-option:nth-child(2)').hasText('Garlic');
     });
 
+    test('highlights the first match while typing and selects it with Enter', async function (assert) {
+      assert.expect(6);
+
+      let bananaRecord = GroupModel.find((x) => x.label === 'Banana');
+
+      this.set('dropdown', SelectDropdownGroup);
+      this.set('model', GroupModel);
+      this.set('onSelect', (value, option, isSelected) => {
+        assert.strictEqual(value, bananaRecord.value, 'onSelect called with correct value');
+        assert.deepEqual(option, bananaRecord, 'onSelect called with correct option object');
+        assert.true(isSelected);
+      });
+
+      await render(hbs`<XSelect @dropdown={{this.dropdown}} @model={{this.model}} @onSelect={{this.onSelect}} />`);
+
+      await fillIn('input', 'ban');
+
+      assert.dom('.es-options .es-option').hasText('Banana');
+      assert.dom('.es-options .es-option').hasClass('es-highlight', 'First match is highlighted');
+
+      await triggerKeyEvent('input', 'keyup', 'Enter');
+
+      assert.dom('input').hasValue('Banana', 'Input updates with the highlighted option label');
+    });
+
     test('hover highlights options within groups', async function (assert) {
       assert.expect(5);
 
