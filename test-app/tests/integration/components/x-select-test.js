@@ -920,6 +920,24 @@ module('Integration | Component | x-select', function (hooks) {
       assert.deepEqual(this.values, ['Blanco', 'Verde'], 'Values array updated after second selection');
     });
 
+    test('keeps the dropdown open after selecting an option', async function (assert) {
+      assert.expect(2);
+
+      this.set('model', FlatModel);
+      this.set('values', []);
+      this.set('onSelect', (value) => {
+        this.set('values', [...this.values, value]);
+      });
+
+      await render(hbs`<XSelect @model={{this.model}} @values={{this.values}} @onSelect={{this.onSelect}} />`);
+
+      await click('.es-arrow');
+      await click('.es-options .es-option:first-child');
+
+      assert.dom('.es-selections span [data-test-label]').hasText('Amarillo');
+      assert.dom('.es-options').exists('Dropdown stays open for further selections');
+    });
+
     test('removes an option via click and calls `onRemove`', async function (assert) {
       assert.expect(5);
 
