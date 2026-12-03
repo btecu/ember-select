@@ -4,7 +4,7 @@ import { isBlank } from './blank.js';
 
 // Builds a list of nodes from a model of values
 export function buildFlatList(model) {
-  return model.map((value) => ({ id: value, name: value, children: [] }));
+  return model.map((value) => ({ id: value, name: value, content: value, children: [] }));
 }
 
 /* Build a tree (nested objects) from a plain array

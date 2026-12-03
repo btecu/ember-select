@@ -109,7 +109,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       await fillIn('input', '0');
       assert.deepEqual(options(), ['0', '10']);
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.deepEqual(this.selections, [[0, 0, true]], 'The number is selected, not its text');
       assert.dom('input').hasValue('0');
@@ -127,12 +127,12 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.dom('.es-options').exists('Dropdown stays open');
       assert.deepEqual(options(), []);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
 
       assert.deepEqual(highlighted(), [], 'There is nothing to navigate to');
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.deepEqual(this.selections, [], 'Nothing is selected');
       assert.dom('input').hasValue('zzz');
@@ -216,7 +216,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(options(), ['Red', 'Green'], 'The search is applied to the new model');
       assert.deepEqual(highlighted(), ['Red'], 'The first match is highlighted again');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
       assert.deepEqual(highlighted(), ['Green']);
     });
@@ -235,7 +235,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(options(), ['Blanco', 'Naranja', 'Negro']);
       assert.deepEqual(highlighted(), ['Blanco']);
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.deepEqual(this.selections, [['Blanco', 'Blanco', true]]);
       assert.dom('input').hasValue('Blanco');
@@ -252,7 +252,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       assert.deepEqual(highlighted(), []);
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.deepEqual(this.selections, [], 'Enter does nothing without a highlight');
       assert.dom('.es-options').exists('Dropdown stays open');
@@ -271,7 +271,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(options(), ['Azul']);
       assert.deepEqual(highlighted(), []);
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.deepEqual(this.selections, [['az', 'az', false]], 'The input is used, not the match');
       assert.dom('input').hasValue('az');
@@ -292,17 +292,17 @@ module('Integration | Component | select-dropdown', function (hooks) {
       await triggerEvent(findOption('Blanco'), 'mouseenter');
       assert.deepEqual(highlighted(), ['Blanco']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Naranja'], 'Arrow keys continue from the hovered option');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
       assert.deepEqual(highlighted(), ['Azul']);
 
       await triggerEvent(findOption('Rosa'), 'mouseenter');
       assert.deepEqual(highlighted(), ['Rosa']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Amarillo'], 'Wraps around to the first match');
 
       await triggerEvent(findOption('Amarillo'), 'mouseenter');
@@ -321,14 +321,14 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(options(), ['Negro', 'Rojo', 'Rosa']);
       assert.deepEqual(highlighted(), ['Negro']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Rojo']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Negro'], 'Wraps around to the first match');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
       assert.deepEqual(highlighted(), ['Rosa'], 'Wraps around to the last match');
     });
 
@@ -340,10 +340,10 @@ module('Integration | Component | select-dropdown', function (hooks) {
       await render(hbs`<XSelect @model={{this.model}} />`);
       await click('.es-arrow');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
       assert.deepEqual(highlighted(), ['Verde']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
       assert.deepEqual(highlighted(), ['Rosa']);
     });
 
@@ -356,7 +356,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       await click('.es-arrow');
 
       await triggerEvent(findOption('Naranja'), 'mouseenter');
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.deepEqual(this.selections, [['Naranja', 'Naranja', true]]);
       assert.dom('input').hasValue('Naranja');
@@ -369,11 +369,11 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       await render(hbs`<XSelect @model={{this.model}} />`);
       await click('.es-arrow');
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
       assert.deepEqual(highlighted(), ['Amarillo']);
 
-      await triggerKeyEvent('input', 'keyup', 'Escape');
+      await triggerKeyEvent('input', 'keydown', 'Escape');
       assert.dom('.es-options').doesNotExist();
 
       await click('.es-arrow');
@@ -387,7 +387,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       await render(hbs`<XSelect @model={{this.model}} @onSelect={{this.onSelect}} />`);
       await click('.es-arrow');
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
       assert.deepEqual(highlighted(), ['Amarillo']);
 
@@ -397,7 +397,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(options(), FlatModel);
       assert.deepEqual(highlighted(), []);
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.deepEqual(this.selections, [], 'The option highlighted before cannot be selected anymore');
     });
@@ -429,7 +429,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       assert.deepEqual(options(), ['Alfa Romeo', 'Audi', 'Citroën', 'Fiat', 'Opel', 'Skoda']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Alfa Romeo']);
 
       this.set('values', [ObjectModel.at(6)]);
@@ -458,10 +458,10 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(options(), ['Audi', 'Fiat', 'Skoda']);
       assert.deepEqual(highlighted(), ['Audi']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
       assert.deepEqual(highlighted(), ['Skoda']);
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.dom('.es-selections > span').exists({ count: 3 });
       assert.dom('.es-selections span:nth-child(3) [data-test-label]').hasText('Skoda');
@@ -501,21 +501,19 @@ module('Integration | Component | select-dropdown', function (hooks) {
       await fillIn('input', 'an');
 
       assert.deepEqual(options(), ['Banana', 'Orange', 'Eggplant']);
-
-      await triggerEvent(findOption('Banana'), 'mouseenter');
       assert.deepEqual(highlighted(), ['Banana']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Eggplant'], 'Moves on to the next group');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Banana'], 'Wraps around to the first match');
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowUp');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
       assert.deepEqual(highlighted(), ['Eggplant'], 'Wraps around to the last match');
 
-      await triggerKeyEvent('input', 'keyup', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
 
       assert.deepEqual(this.selections, [[112, GroupModel.at(6), true]]);
       assert.dom('input').hasValue('Eggplant');
@@ -534,10 +532,10 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(groups(), ['Fruit', 'Vegetable']);
       assert.deepEqual(options(), ['Orange', 'Eggplant', 'Garlic']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Orange']);
 
-      await triggerKeyEvent('input', 'keyup', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
       assert.deepEqual(highlighted(), ['Eggplant']);
 
       await fillIn('input', 'e');

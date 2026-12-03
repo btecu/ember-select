@@ -117,7 +117,7 @@ Useful when `multiple` is enabled.
 #### onCreate(option)
 Available when `multiple` is enabled.  
 Fired when a new option was created.  
-*Note*: Setting this will allow the creation of new options.
+*Note*: New options can only be created when `freeText` is enabled.
 
 #### onRemove(option)
 Available when `multiple` is enabled.  
@@ -196,7 +196,23 @@ The property with the value, for objects.
 Default: `undefined`  
 Accepts: `array`  
 Array of selected values.  
-Note: Setting this will enable `multiple` selections.
+Note: Setting this will enable `multiple` selections.  
+The dropdown stays open after a selection and leaves out the options already selected.
+
+
+### Keyboard
+#### Arrow Up / Arrow Down
+Open the dropdown, then move through the options.
+
+#### Enter / Tab
+Select the highlighted option.  
+With `freeText`, what was typed is used when no option is highlighted.
+
+#### Escape
+Clear what was typed, or close the dropdown when nothing was typed.
+
+#### Backspace
+Remove the last selection once nothing is left to delete, when `multiple` is enabled.
 
 
 ### Model structure

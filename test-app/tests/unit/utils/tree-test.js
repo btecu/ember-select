@@ -23,11 +23,12 @@ module('Unit | Utility | tree', function () {
     });
 
     test('it builds a node per value for a flat model', function (assert) {
-      assert.expect(2);
+      assert.expect(3);
 
       let tree = buildTree(['Azul', 'Rojo', 'Azul'], keys);
 
       assert.strictEqual(tree.length, 3, 'Duplicates are kept');
+      assert.strictEqual(tree.at(1).content, 'Rojo', 'The value is kept as `content`');
       assert.deepEqual(tree.map(describe), [
         { id: 'Azul', name: 'Azul' },
         { id: 'Rojo', name: 'Rojo' },
