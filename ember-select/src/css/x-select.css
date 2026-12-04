@@ -125,6 +125,69 @@
   z-index: 10;
 }
 
+/*
+ * Keep the dropdown from being cut off by a parent that hides its overflow, like a modal.
+ * Open it above the control when there is no space below.
+ * Browsers without anchor positioning keep the absolute position.
+ */
+@supports (anchor-scope: --es-control) {
+  .ember-select {
+    anchor-scope: --es-control, --es-options;
+  }
+
+  .es-control {
+    anchor-name: --es-control;
+  }
+
+  .es-options {
+    anchor-name: --es-options;
+    border-color: #ccc;
+    border-radius: 4px;
+    box-shadow: none;
+    left: anchor(left);
+    position: fixed;
+    position-anchor: --es-control;
+    position-try-fallbacks: flip-block;
+    top: anchor(bottom);
+    width: anchor-size(width);
+  }
+
+  /*
+   * CSS cannot tell on which side of the control the dropdown is, so both are rounded all around.
+   * A patch over where they meet squares the corners there and draws the line between them.
+   * It is on the wrapper, as Safari would clip it inside the dropdown.
+   * Only its corners are filled, to keep the options under it visible.
+   */
+  .es-open > .es-control {
+    border-color: #b3b3b3 #ccc;
+    border-radius: 4px;
+  }
+
+  .ember-select:has(.es-options > *)::after {
+    background:
+      linear-gradient(#e6e6e6, #e6e6e6) 0 2px / 100% 1px no-repeat,
+      linear-gradient(#fff, #fff) 0 0 / 1px 100% no-repeat,
+      linear-gradient(#fff, #fff) 100% 0 / 1px 100% no-repeat;
+    border-inline: 1px solid #ccc;
+    content: "";
+    height: 5px;
+    left: anchor(left);
+    pointer-events: none;
+    position: fixed;
+    position-anchor: --es-control;
+    right: anchor(right);
+    top: calc(
+      clamp(anchor(top) + 1px, anchor(--es-options top), anchor(bottom)) - 2px
+    );
+    z-index: 11;
+  }
+
+  /* Do not display empty dropdown */
+  .es-options:not(:has(> *)) {
+    display: none;
+  }
+}
+
 .es-option {
   cursor: pointer;
   display: block;

@@ -1,4 +1,15 @@
-import { blur, click, fillIn, focus, render, tab, triggerEvent, triggerKeyEvent, typeIn } from '@ember/test-helpers';
+import {
+  blur,
+  click,
+  fillIn,
+  find,
+  focus,
+  render,
+  tab,
+  triggerEvent,
+  triggerKeyEvent,
+  typeIn,
+} from '@ember/test-helpers';
 import { setupRenderingTest } from 'ember-qunit';
 import SelectDropdownGroup from 'ember-select/components/select-dropdown-group';
 import hbs from 'htmlbars-inline-precompile';
@@ -440,7 +451,7 @@ module('Integration | Component | x-select', function (hooks) {
   });
 
   test('it filters options based on search input', async function (assert) {
-    assert.expect(6);
+    assert.expect(7);
 
     this.set('model', FlatModel);
 
@@ -461,6 +472,7 @@ module('Integration | Component | x-select', function (hooks) {
     await fillIn('input', 'transparent');
 
     assert.dom('.es-options .es-option').doesNotExist('Dropdown is hidden when no results');
+    assert.dom('.es-options').isNotVisible('Dropdown without options is not displayed');
   });
 
   test('hover highlights options', async function (assert) {
@@ -817,6 +829,25 @@ module('Integration | Component | x-select', function (hooks) {
       assert
         .dom('.es-options .es-option:nth-child(2)')
         .hasClass('es-highlight', 'Second option active after ArrowDown');
+    });
+
+    test('Arrows scroll the highlighted option into view', async function (assert) {
+      assert.expect(3);
+
+      this.set('model', Array.from({ length: 30 }, (_, index) => `Option ${index}`));
+
+      await render(hbs`<XSelect @model={{this.model}} />`);
+      await click('.es-arrow');
+
+      // Wrap around to the last option
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
+
+      let options = find('.es-options').getBoundingClientRect();
+      let highlight = find('.es-highlight').getBoundingClientRect();
+
+      assert.dom('.es-highlight').hasText('Option 29');
+      assert.true(highlight.top >= options.top, 'Highlighted option starts within the dropdown');
+      assert.closeTo(highlight.bottom, options.bottom, 2, 'Highlighted option ends where the dropdown does');
     });
 
     test('Enter selects highlighted option', async function (assert) {
@@ -1522,6 +1553,91 @@ module('Integration | Component | x-select', function (hooks) {
       await triggerEvent('.es-options .es-groups:nth-child(2) .es-option:nth-child(2)', 'mouseenter');
       assert.dom('.es-options .es-groups:nth-child(1) .es-option:nth-child(2)').doesNotHaveClass('es-highlight');
       assert.dom('.es-options .es-groups:nth-child(2) .es-option:nth-child(2)').hasClass('es-highlight');
+    });
+  });
+
+  module('dropdown positioning', function () {
+    test('opens below the control, at the same width', async function (assert) {
+      assert.expect(3);
+
+      this.set('model', FlatModel);
+
+      await render(hbs`<XSelect @model={{this.model}} />`);
+      await click('.es-arrow');
+
+      let control = find('.es-control').getBoundingClientRect();
+      let options = find('.es-options').getBoundingClientRect();
+
+      assert.closeTo(options.top, control.bottom, 2, 'Dropdown starts where the control ends');
+      assert.closeTo(options.left, control.left, 1, 'Dropdown is aligned with the control');
+      assert.closeTo(options.width, control.width, 1, 'Dropdown is as wide as the control');
+    });
+
+    test('opens below its own control when there are several', async function (assert) {
+      assert.expect(1);
+
+      this.set('model', FlatModel);
+
+      await render(hbs`
+        <XSelect @model={{this.model}} />
+        <XSelect @model={{this.model}} />
+      `);
+
+      await click('.es-arrow');
+
+      let control = find('.es-control').getBoundingClientRect();
+      let options = find('.es-options').getBoundingClientRect();
+
+      assert.closeTo(options.top, control.bottom, 2, 'First dropdown starts where the first control ends');
+    });
+
+    test('shows past a parent that clips its content', async function (assert) {
+      assert.expect(1);
+
+      this.set('model', FlatModel);
+
+      await render(hbs`
+        <div style="height: 40px; overflow: hidden;">
+          <XSelect @model={{this.model}} />
+        </div>
+      `);
+
+      await click('.es-arrow');
+
+      let { bottom, left } = find('.es-options').getBoundingClientRect();
+      let element = document.elementFromPoint(left + 10, bottom - 10);
+
+      assert.dom(element).hasClass('es-option', 'Last option in view can be reached');
+    });
+
+    test('opens above the control when there is no room below', async function (assert) {
+      assert.expect(1);
+
+      this.set('model', FlatModel);
+
+      await render(hbs`<XSelect @model={{this.model}} style="bottom: 0; position: fixed;" />`);
+      await click('.es-arrow');
+
+      let control = find('.es-control').getBoundingClientRect();
+      let options = find('.es-options').getBoundingClientRect();
+
+      assert.closeTo(options.bottom, control.top, 2, 'Dropdown ends where the control starts');
+    });
+
+    test('squares the corners where the dropdown above meets the control', async function (assert) {
+      assert.expect(2);
+
+      this.set('model', FlatModel);
+
+      await render(hbs`<XSelect @model={{this.model}} style="bottom: 0; position: fixed;" />`);
+      await click('.es-arrow');
+
+      let options = getComputedStyle(find('.es-options'));
+      let patch = getComputedStyle(find('.ember-select'), '::after');
+      let end = parseFloat(options.top) + parseFloat(options.height);
+
+      assert.true(parseFloat(patch.top) < end, 'Patch starts before the dropdown ends');
+      assert.true(parseFloat(patch.top) + parseFloat(patch.height) > end, 'Patch ends past the dropdown');
     });
   });
 });
