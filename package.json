@@ -20,15 +20,15 @@
     "test:ember-compatibility": "pnpm --filter test-app test:ember-compatibility"
   },
   "devDependencies": {
-    "@babel/eslint-parser": "^7.29.7",
+    "@babel/eslint-parser": "^7.29.17",
     "@eslint/js": "^9.39.5",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "eslint": "^9.39.5",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-ember": "^13.11.6",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-ember": "^13.11.10",
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-n": "^18.6.0",
-    "globals": "^17.14.0",
+    "globals": "^17.15.0",
     "prettier-plugin-ember-template-tag": "^2.1.8"
   },
   "workspaces": [
