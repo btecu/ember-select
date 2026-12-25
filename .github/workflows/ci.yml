@@ -93,6 +93,7 @@ jobs:
         try-scenario:
           - ember-lts-5.12
           - ember-lts-6.12
+          - ember-lts-7.4
           - ember-release
           - ember-beta
           - ember-canary

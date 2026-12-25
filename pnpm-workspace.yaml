@@ -3,8 +3,11 @@ packages:
   - 'test-app'
 allowBuilds:
   esbuild: true
-minimumReleaseAgeExclude:
-  - eslint-plugin-ember@13.11.6
-  - eslint-plugin-n@18.6.0
-  - '@embroider/addon-dev@8.5.2'
-  - '@embroider/vite@1.8.2'
+# Remove once `pnpm audit` is clean without it - dev only transitive dependencies with CVEs
+overrides:
+  'babel-plugin-module-resolver>glob': ^8.1.0
+  'glob@>=9 <14.0.6': ^14.0.6
+  'jsdom@<27': ^27.4.0
+  'minimatch@>=7 <11.0.8': ^11.0.8
+  'package-json@<7': ^7.0.0
+  'tmp@<0.2.6': ^0.2.7

@@ -23,6 +23,14 @@ module.exports = async function () {
         },
       },
       {
+        name: 'ember-lts-7.4',
+        npm: {
+          devDependencies: {
+            'ember-source': '~7.4.0',
+          },
+        },
+      },
+      {
         name: 'ember-release',
         npm: {
           devDependencies: {
