@@ -99,6 +99,11 @@ export default class SelectDropdownComponent extends Component {
       case 'Tab':
       case 'Enter':
         if (this.selected) {
+          // Select the option without submitting the form
+          if (event.key === 'Enter') {
+            event.preventDefault();
+          }
+
           this.select(this.selected);
         } else if (this.args.freeText) {
           this.args.onSelect(this.args.token, false);
