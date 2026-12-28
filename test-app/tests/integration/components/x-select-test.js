@@ -241,6 +241,21 @@ module('Integration | Component | x-select', function (hooks) {
     assert.dom('.es-options').doesNotExist('Dropdown stays closed after down arrow when disabled');
   });
 
+  test('it does not get the focus style on down arrow when disabled=true', async function (assert) {
+    assert.expect(2);
+
+    this.set('disabled', true);
+    this.set('model', FlatModel);
+
+    await render(hbs`<XSelect @model={{this.model}} @disabled={{this.disabled}} />`);
+    await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+
+    assert.dom('.ember-select').doesNotHaveClass('es-focus');
+
+    this.set('disabled', false);
+    assert.dom('.es-options').doesNotExist('Dropdown does not open on its own once enabled');
+  });
+
   test('it reflects external value changes', async function (assert) {
     assert.expect(4);
 
@@ -1075,6 +1090,24 @@ module('Integration | Component | x-select', function (hooks) {
 
       assert.dom('.es-selections > span').exists({ count: 2 }, 'Both options remain after backspace');
       assert.deepEqual(this.values, ['Azul', 'Verde'], 'Values array unchanged after backspace');
+    });
+
+    test('keeps the options when disabled=true', async function (assert) {
+      assert.expect(2);
+
+      this.set('model', FlatModel);
+      this.set('values', ['Azul', 'Verde']);
+      this.set('onRemove', () => assert.step('onRemove'));
+
+      await render(hbs`
+        <XSelect @disabled={{true}} @model={{this.model}} @values={{this.values}} @onRemove={{this.onRemove}} />
+      `);
+
+      await click('.es-selections > span');
+      await triggerKeyEvent('input', 'keydown', 'Backspace');
+
+      assert.verifySteps([], 'onRemove is not called');
+      assert.dom('.es-selections > span').exists({ count: 2 });
     });
 
     test('creates new options and calls `onCreate`', async function (assert) {

@@ -162,6 +162,10 @@ export default class SelectComponent extends Component {
 
   @action
   keydown(event) {
+    if (this.args.disabled) {
+      return;
+    }
+
     switch (event.key) {
       case 'Backspace': {
         if (this.hasValues && this.token === '') {
@@ -215,6 +219,10 @@ export default class SelectComponent extends Component {
 
   @action
   remove(selection) {
+    if (this.args.disabled) {
+      return;
+    }
+
     this.args.onRemove?.(selection);
     this.focus();
   }
