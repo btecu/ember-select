@@ -179,6 +179,11 @@ export default class SelectComponent extends Component {
 
       case 'Tab':
       case 'Enter':
+        // Use what was typed without submitting the form
+        if (event.key === 'Enter' && this.args.freeText && this.isDirty) {
+          event.preventDefault();
+        }
+
         if (this.isOpen) {
           this.#handleDropdownKey?.(event);
         } else if (this.args.freeText) {

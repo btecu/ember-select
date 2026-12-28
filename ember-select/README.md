@@ -206,7 +206,8 @@ Open the dropdown, then move through the options.
 
 #### Enter / Tab
 Select the highlighted option.  
-With `freeText`, what was typed is used when no option is highlighted.
+With `freeText`, what was typed is used when no option is highlighted.  
+*Note*: Enter does not submit the form when it selects or creates an option.
 
 #### Escape
 Clear what was typed, or close the dropdown when nothing was typed.

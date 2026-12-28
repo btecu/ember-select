@@ -1110,6 +1110,51 @@ module('Integration | Component | x-select', function (hooks) {
       assert.dom('.es-selections > span').exists({ count: 2 });
     });
 
+    test('Enter submits the form only when there is nothing to select or create', async function (assert) {
+      assert.expect(4);
+
+      this.set('model', FlatModel);
+      this.set('values', []);
+      this.set('add', (option) => this.set('values', [...this.values, option]));
+      this.set('onKeydown', ({ defaultPrevented, key }) => {
+        if (key === 'Enter') {
+          assert.step(defaultPrevented ? 'kept' : 'submitted');
+        }
+      });
+
+      await render(hbs`
+        <form {{on "keydown" this.onKeydown}}>
+          <XSelect
+            @freeText={{true}}
+            @model={{this.model}}
+            @values={{this.values}}
+            @onCreate={{this.add}}
+            @onSelect={{this.add}}
+          />
+        </form>
+      `);
+
+      await focus('input');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+
+      assert.verifySteps(['submitted', 'submitted'], 'Dropdown is closed, then open with no highlight');
+
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+
+      assert.verifySteps(['kept', 'submitted'], 'An option is selected, then there is nothing left to select');
+
+      await fillIn('input', 'Marrón');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+
+      assert.verifySteps(['kept', 'submitted'], 'An option is created, then there is nothing left to create');
+      assert.strictEqual(this.values.length, 2);
+    });
+
     test('creates new options and calls `onCreate`', async function (assert) {
       assert.expect(7);
 
