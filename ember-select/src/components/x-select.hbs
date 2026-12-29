@@ -25,6 +25,7 @@
       <input
         autocomplete="off"
         autofocus={{this.autofocus}}
+        disabled={{@disabled}}
         id={{this.inputId}}
         placeholder={{if this.hasValues "" this.placeholder}}
         readonly={{unless this.canSearch "readonly"}}

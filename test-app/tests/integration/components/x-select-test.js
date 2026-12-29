@@ -224,36 +224,36 @@ module('Integration | Component | x-select', function (hooks) {
 
     assert.dom('.es-control').exists();
     assert.dom('.es-arrow').doesNotExist();
-    assert.dom('input').hasAttribute('readonly');
+    assert.dom('input').isDisabled();
   });
 
-  test('it does not open dropdown on down arrow when disabled=true', async function (assert) {
+  test('it does not get the focus or call `onBlur` when disabled=true', async function (assert) {
     assert.expect(2);
 
     this.set('model', FlatModel);
+    this.set('onBlur', () => assert.step('onBlur'));
 
-    await render(hbs`<XSelect @model={{this.model}} @disabled={{true}} />`);
+    await render(hbs`<XSelect @model={{this.model}} @disabled={{true}} @onBlur={{this.onBlur}} />`);
 
-    assert.dom('.es-options').doesNotExist('Dropdown is initially closed');
+    await click('.es-control');
 
-    await triggerKeyEvent('input', 'keydown', 'ArrowDown');
-
-    assert.dom('.es-options').doesNotExist('Dropdown stays closed after down arrow when disabled');
+    assert.dom('.ember-select').doesNotHaveClass('es-focus');
+    assert.verifySteps([], 'onBlur is not called');
   });
 
-  test('it does not get the focus style on down arrow when disabled=true', async function (assert) {
-    assert.expect(2);
+  test('it closes the dropdown when it becomes disabled', async function (assert) {
+    assert.expect(3);
 
-    this.set('disabled', true);
     this.set('model', FlatModel);
 
     await render(hbs`<XSelect @model={{this.model}} @disabled={{this.disabled}} />`);
-    await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
-    assert.dom('.ember-select').doesNotHaveClass('es-focus');
+    await click('.es-arrow');
+    assert.dom('.es-options').exists();
 
-    this.set('disabled', false);
-    assert.dom('.es-options').doesNotExist('Dropdown does not open on its own once enabled');
+    this.set('disabled', true);
+    assert.dom('.es-options').doesNotExist();
+    assert.dom('.es-arrow').doesNotExist();
   });
 
   test('it reflects external value changes', async function (assert) {
@@ -1167,7 +1167,6 @@ module('Integration | Component | x-select', function (hooks) {
       `);
 
       await click('.es-selections > span');
-      await triggerKeyEvent('input', 'keydown', 'Backspace');
 
       assert.verifySteps([], 'onRemove is not called');
       assert.dom('.es-selections > span').exists({ count: 2 });

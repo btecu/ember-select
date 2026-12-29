@@ -145,7 +145,7 @@ export default class SelectComponent extends Component {
   @action
   focus() {
     if (this.args.disabled) {
-      return this.blur();
+      return;
     }
 
     this.input?.focus();
@@ -172,10 +172,6 @@ export default class SelectComponent extends Component {
 
   @action
   keydown(event) {
-    if (this.args.disabled) {
-      return;
-    }
-
     switch (event.key) {
       case 'Backspace': {
         if (this.hasValues && this.token === '') {
