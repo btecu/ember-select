@@ -1,6 +1,6 @@
 import { setComponentTemplate } from '@ember/component';
 import { action } from '@ember/object';
-import { click, fillIn, find, findAll, render, settled, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
+import { click, fillIn, find, findAll, render, triggerEvent, triggerKeyEvent } from '@ember/test-helpers';
 import Component from '@glimmer/component';
 import { setupRenderingTest } from 'ember-qunit';
 import SelectDropdown from 'ember-select/components/select-dropdown';
@@ -211,8 +211,6 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(highlighted(), ['Rojo']);
 
       this.set('model', ['Red', 'Green', 'Blue']);
-      await settled();
-
       assert.deepEqual(options(), ['Red', 'Green'], 'The search is applied to the new model');
       assert.deepEqual(highlighted(), ['Red'], 'The first match is highlighted again');
 
@@ -392,8 +390,6 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(highlighted(), ['Amarillo']);
 
       this.set('model', [...FlatModel]);
-      await settled();
-
       assert.deepEqual(options(), FlatModel);
       assert.deepEqual(highlighted(), []);
 
@@ -433,8 +429,6 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(highlighted(), ['Alfa Romeo']);
 
       this.set('values', [ObjectModel.at(6)]);
-      await settled();
-
       assert.deepEqual(highlighted(), [], 'The highlight does not outlive a change of the selections');
 
       assert.deepEqual(
