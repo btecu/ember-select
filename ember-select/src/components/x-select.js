@@ -23,7 +23,7 @@ export default class SelectComponent extends Component {
   @tracked token = '';
 
   get canClear() {
-    let hasOptions = this.hasInput || this.hasValue || this.hasValues;
+    let hasOptions = this.hasInput || this.hasValues || (this.hasValue && !this.args.required);
 
     return !this.args.disabled && this.canSearch && hasOptions;
   }
@@ -135,8 +135,9 @@ export default class SelectComponent extends Component {
     this.isDirty = false;
     this.setOption('', false, !this.isMultiple);
 
-    if (this.args.onClear) {
-      this.args.onClear();
+    // Nothing is cleared when `required` keeps the value
+    if (!this.args.required || !this.hasValue) {
+      this.args.onClear?.();
     }
 
     this.focus();
