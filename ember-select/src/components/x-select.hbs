@@ -7,7 +7,7 @@
   "
   ...attributes
 >
-  <div class="es-control" {{on "click" this.focus}}>
+  <div class="es-control" {{on "click" this.focus}} {{on "mousedown" this.keepFocus}}>
     <div class="es-input">
       {{#if this.hasValues}}
         <span class="es-selections">

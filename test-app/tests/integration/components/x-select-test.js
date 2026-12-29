@@ -408,6 +408,25 @@ module('Integration | Component | x-select', function (hooks) {
     assert.dom('.es-options').exists('Dropdown opens on focus');
   });
 
+  test('it closes the dropdown when clicking on the arrow again', async function (assert) {
+    assert.expect(5);
+
+    this.set('model', FlatModel);
+
+    await render(hbs`<XSelect @model={{this.model}} />`);
+
+    await click('.es-arrow');
+    assert.dom('.es-options').exists();
+
+    await click('.es-arrow');
+    assert.dom('.es-options').doesNotExist();
+    assert.dom('input').isFocused('Focus stays on the input');
+    assert.dom('.ember-select').hasClass('es-focus', 'Focus style is displayed');
+
+    await click('.es-arrow');
+    assert.dom('.es-options').exists('Dropdown opens again');
+  });
+
   test('it behaves like a native select when canSearch=false', async function (assert) {
     assert.expect(5);
 
@@ -593,6 +612,22 @@ module('Integration | Component | x-select', function (hooks) {
 
     await click('.es-clear-zone');
     assert.dom('input').hasValue('');
+  });
+
+  test('it calls `onClear` when clicking on the clear button with nothing selected', async function (assert) {
+    assert.expect(2);
+
+    this.set('model', FlatModel);
+    this.set('onClear', () => assert.step('onClear'));
+    this.set('onSelect', (value) => assert.step(`onSelect: "${value}"`));
+
+    await render(hbs`<XSelect @model={{this.model}} @onClear={{this.onClear}} @onSelect={{this.onSelect}} />`);
+
+    await fillIn('input', 'Gris');
+    await click('.es-clear-zone');
+
+    assert.dom('input').hasValue('');
+    assert.verifySteps(['onSelect: ""', 'onClear'], 'Each action is called once');
   });
 
   module('async model', function () {
@@ -1048,6 +1083,34 @@ module('Integration | Component | x-select', function (hooks) {
       assert.dom('.es-selections > span').exists({ count: 1 }, 'One option remains after removal');
       assert.dom('.es-selections span [data-test-label]').hasText('Negro');
       assert.deepEqual(this.values, ['Negro'], 'Values array updated after removal');
+    });
+
+    test('keeps the dropdown open and what was typed when removing an option', async function (assert) {
+      assert.expect(4);
+
+      let blurs = 0;
+
+      this.set('model', FlatModel);
+      this.set('values', ['Azul', 'Verde']);
+      this.set('onBlur', () => blurs++);
+      this.set('onRemove', (selection) => {
+        this.set(
+          'values',
+          this.values.filter((value) => value !== selection),
+        );
+      });
+
+      await render(hbs`
+        <XSelect @model={{this.model}} @values={{this.values}} @onBlur={{this.onBlur}} @onRemove={{this.onRemove}} />
+      `);
+
+      await fillIn('input', 'Ro');
+      await click('.es-selections > span');
+
+      assert.dom('.es-selections > span').exists({ count: 1 });
+      assert.dom('.es-options').exists('Dropdown stays open');
+      assert.dom('input').hasValue('Ro', 'What was typed is kept');
+      assert.strictEqual(blurs, 0, 'onBlur is not called');
     });
 
     test('removes an option via backspace and calls `onRemove`', async function (assert) {

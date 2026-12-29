@@ -155,8 +155,18 @@ export default class SelectComponent extends Component {
       this.input?.select();
     }
 
+    this.isFocus = true;
+
     if (!this.isOpen) {
       this.open();
+    }
+  }
+
+  @action
+  keepFocus(event) {
+    // Arrow and clear buttons or a selection blurs the input causing the dropdown to close and reset
+    if (event.target !== this.input) {
+      event.preventDefault();
     }
   }
 
@@ -270,7 +280,6 @@ export default class SelectComponent extends Component {
 
   open(isOpening) {
     this.shouldOpen = this.canOpen || isOpening;
-    this.isFocus = true;
   }
 
   /*
