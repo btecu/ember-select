@@ -1,8 +1,6 @@
 packages:
   - 'ember-select'
   - 'test-app'
-allowBuilds:
-  esbuild: true
 # Remove once `pnpm audit` is clean without it - dev only transitive dependencies with CVEs
 overrides:
   'babel-plugin-module-resolver>glob': ^8.1.0
