@@ -112,7 +112,8 @@ Fired when input changes.
 
 #### onClear()
 Fired when the input was cleared.  
-Useful when `multiple` is enabled.
+Useful when `multiple` is enabled.  
+*Note*: It is not fired when `required` keeps the selected value.
 
 #### onCreate(option)
 Available when `multiple` is enabled.  

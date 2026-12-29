@@ -1447,6 +1447,49 @@ module('Integration | Component | x-select', function (hooks) {
       assert.strictEqual(this.value, 'Azul', 'Value remains unchanged');
     });
 
+    test('only clears what was typed when there is a value', async function (assert) {
+      assert.expect(4);
+
+      this.set('model', FlatModel);
+      this.set('onClear', () => assert.step('onClear'));
+
+      await render(hbs`
+        <XSelect @model={{this.model}} @required={{true}} @value="Azul" @onClear={{this.onClear}} />
+      `);
+
+      assert.dom('.es-clear-zone').doesNotExist('There is nothing to clear');
+
+      await fillIn('input', 'Gris');
+      await click('.es-clear-zone');
+
+      assert.dom('.es-clear-zone').doesNotExist();
+      assert.dom('input').hasValue('Azul');
+      assert.verifySteps([], 'onClear is not called');
+    });
+
+    test('calls `onClear` when there is no value to keep', async function (assert) {
+      assert.expect(3);
+
+      this.set('model', FlatModel);
+      this.set('onClear', () => assert.step('onClear'));
+
+      await render(hbs`<XSelect @model={{this.model}} @required={{true}} @onClear={{this.onClear}} />`);
+
+      await fillIn('input', 'Gris');
+      await click('.es-clear-zone');
+
+      assert.dom('input').hasValue('');
+      assert.verifySteps(['onClear']);
+
+      await render(hbs`
+        <XSelect @model={{this.model}} @required={{true}} @values={{array "Azul"}} @onClear={{this.onClear}} />
+      `);
+
+      await click('.es-clear-zone');
+
+      assert.verifySteps(['onClear'], 'Selections can still be cleared');
+    });
+
     test('allows custom input and keeps it on blur when freeText=true', async function (assert) {
       assert.expect(4);
 
