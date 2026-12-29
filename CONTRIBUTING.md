@@ -14,7 +14,7 @@
 ## Running tests
 
 - `pnpm test` – Runs the test suite on the current Ember version
-- `pnpm test:ember --server` – Runs the test suite in "watch mode"
+- `pnpm start` – Runs the test suite in "watch mode", at [http://localhost:4200/tests/](http://localhost:4200/tests/)
 - `pnpm test:ember-compatibility` – Runs the test suite against multiple Ember versions
 
 ## Running the dummy application
