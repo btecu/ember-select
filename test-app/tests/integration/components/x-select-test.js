@@ -415,6 +415,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     await render(hbs`<XSelect @model={{this.model}} />`);
 
+    await focus('input');
     await click('.es-arrow');
     assert.dom('.es-options').exists();
 
