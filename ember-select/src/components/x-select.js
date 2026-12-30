@@ -310,8 +310,9 @@ export default class SelectComponent extends Component {
       label = '';
     }
 
-    if (!selected && notify && this.args.required && (!this.args.freeText || label === '')) {
-      return this.setOption(this.args.value);
+    // Keep the value, which is what stays selected
+    if (!selected && this.args.required && (!this.args.freeText || label === '')) {
+      return this.setOption(this.args.value, true);
     }
 
     if (this.isDirty) {
