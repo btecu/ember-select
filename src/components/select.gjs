@@ -30,7 +30,7 @@ export default class SelectComponent extends Component {
   }
 
   get canOpen() {
-    return this.hasInput || this.args.openOnFocus;
+    return this.hasInput || this.args.openOnFocus || !this.canSearch;
   }
 
   get canSearch() {
