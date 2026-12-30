@@ -276,6 +276,25 @@ module('Integration | Component | x-select', function (hooks) {
     assert.dom('input').hasValue(FlatModel.at(4), 'Input reflects another external value change');
   });
 
+  test('it reflects external value changes after selecting an option', async function (assert) {
+    assert.expect(3);
+
+    this.set('model', FlatModel);
+
+    await render(hbs`<XSelect @model={{this.model}} @value={{this.value}} />`);
+
+    await fillIn('input', 'az');
+    await triggerKeyEvent('input', 'keydown', 'Enter');
+
+    assert.dom('input').hasValue('Azul', 'Selection is displayed even if `value` was not updated');
+
+    this.set('value', 'Rojo');
+    assert.dom('input').hasValue('Rojo');
+
+    this.set('value', undefined);
+    assert.dom('input').hasValue('');
+  });
+
   test('it reflects external values changes in multiple selection mode', async function (assert) {
     assert.expect(7);
 
@@ -295,6 +314,26 @@ module('Integration | Component | x-select', function (hooks) {
     assert.dom('.es-selections span:nth-child(1) [data-test-label]').hasText(FlatModel.at(1));
     assert.dom('.es-selections span:nth-child(2) [data-test-label]').hasText(FlatModel.at(4));
     assert.dom('.es-selections span:nth-child(3) [data-test-label]').hasText(FlatModel.at(6));
+  });
+
+  test('it can be removed in `onSelect`', async function (assert) {
+    assert.expect(2);
+
+    this.set('model', FlatModel);
+    this.set('onSelect', (value) => {
+      assert.step(`onSelect: ${value}`);
+      this.set('isRemoved', true);
+    });
+
+    await render(
+      hbs`{{#unless this.isRemoved}}<XSelect @model={{this.model}} @onSelect={{this.onSelect}} />{{/unless}}`,
+    );
+
+    await fillIn('input', 'az');
+    await triggerKeyEvent('input', 'keydown', 'Enter');
+
+    assert.dom('input').doesNotExist();
+    assert.verifySteps(['onSelect: Azul']);
   });
 
   test('it works with multiple components on the same page', async function (assert) {
@@ -934,7 +973,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await triggerKeyEvent('input', 'keydown', 'ArrowDown'); // Highlight first option (Amarillo)
       await triggerKeyEvent('input', 'keydown', 'ArrowDown'); // Highlight second option (Azul)
-      await tab();
+      await triggerKeyEvent('input', 'keydown', 'Tab');
 
       assert.dom('input').hasValue('Azul', 'Input value updated after Tab');
     });
@@ -1330,6 +1369,30 @@ module('Integration | Component | x-select', function (hooks) {
       assert.dom('input').hasValue('Azul', 'Input shows the selected existing value');
     });
 
+    test('clears the value when leaving after erasing the text', async function (assert) {
+      assert.expect(3);
+
+      this.set('model', FlatModel);
+      this.set('value', 'Beige');
+      this.set('onSelect', (value) => {
+        assert.step(`onSelect: "${value}"`);
+        this.set('value', value);
+      });
+
+      await render(
+        hbs`<XSelect @freeText={{true}} @model={{this.model}} @value={{this.value}} @onSelect={{this.onSelect}} />`,
+      );
+
+      await fillIn('input', '');
+
+      assert.dom('input').hasValue('', 'Text stays erased');
+
+      await blur('input');
+
+      assert.dom('input').hasValue('');
+      assert.verifySteps(['onSelect: ""']);
+    });
+
     test('keeps the value and the focus when tabbing into the input', async function (assert) {
       assert.expect(3);
 
@@ -1464,6 +1527,9 @@ module('Integration | Component | x-select', function (hooks) {
       await click('.es-clear-zone');
 
       assert.dom('.es-clear-zone').doesNotExist();
+
+      await blur('input');
+
       assert.dom('input').hasValue('Azul');
       assert.verifySteps([], 'onClear is not called');
     });
