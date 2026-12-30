@@ -131,12 +131,13 @@
  * Browsers without anchor positioning keep the absolute position.
  */
 @supports (anchor-scope: --es-control) {
+  /*
+   * The wrapper is the anchor instead of the control, which fills it.
+   * The control is displayed as a table, which Firefox cannot anchor to.
+   */
   .ember-select {
-    anchor-scope: --es-control, --es-options;
-  }
-
-  .es-control {
     anchor-name: --es-control;
+    anchor-scope: --es-control, --es-options;
   }
 
   .es-options {
