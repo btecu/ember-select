@@ -1,8 +1,5 @@
 {
   "plugins": [
-    ["@babel/plugin-proposal-decorators", { "version": "legacy" }],
-    ["@babel/plugin-transform-class-properties", { "loose": true }],
-    "@embroider/addon-dev/template-colocation-plugin",
     [
       "babel-plugin-ember-template-compilation",
       {
@@ -10,6 +7,6 @@
         "transforms": []
       }
     ],
-    ["module:decorator-transforms", { "runtime": { "import": "decorator-transforms/runtime" } }]
+    ["module:decorator-transforms", { "runtime": { "import": "decorator-transforms/runtime-esm" } }]
   ]
 }

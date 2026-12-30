@@ -8,4 +8,13 @@ module.exports = {
     "no-invalid-interactive": false,
     "no-pointer-down-event-binding": false,
   },
+  overrides: [
+    {
+      // The tests position the component with inline styles
+      files: ["**/tests/**"],
+      rules: {
+        "no-inline-styles": false,
+      },
+    },
+  ],
 };
