@@ -286,7 +286,7 @@ export default class SelectComponent extends Component {
       label = get(option, this.labelKey);
       value = get(option, this.valueKey);
     } else if (this.hasModel && typeof this.args.model.at(0) === 'object') {
-      option = this.args.model.filter((x) => get(x, this.valueKey) === option).shift();
+      option = this.args.model.find((x) => get(x, this.valueKey) === option);
 
       if (option) {
         label = get(option, this.labelKey);

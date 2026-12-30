@@ -85,7 +85,7 @@ export default class SelectDropdownComponent extends Component {
     this.selected = node;
   }
 
-  // Prevent event bubbling up
+  // Keep the focus in the input, which pressing an option would take away
   @action
   mouseDown(event) {
     event.preventDefault();
