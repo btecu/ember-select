@@ -50,12 +50,12 @@ ember install ember-select
 Basic example:
 
 ```handlebars
-<XSelect @model={{this.options}} @onSelect={{this.select}} />
+<Select @model={{this.options}} @onSelect={{this.select}} />
 ```
 
 Group example (`id` / `name` properties):
 ```handlebars
-<XSelect
+<Select
   @dropdown={{this.dropdown}}
   @labelKey="name"
   @model={{this.groups}}

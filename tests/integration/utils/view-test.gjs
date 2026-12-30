@@ -1,6 +1,6 @@
 import { click, find, render } from '@ember/test-helpers';
 import { setupRenderingTest } from 'ember-qunit';
-import XSelect from '#src/components/x-select.gjs';
+import Select from '#src/components/select.gjs';
 import { bringInView } from '#src/utils/view.js';
 import { module, test } from 'qunit';
 
@@ -12,7 +12,7 @@ module('Integration | Utility | view', function (hooks) {
   test('it scrolls down to an option below what is shown', async function (assert) {
     assert.expect(1);
 
-    await render(<template><XSelect @model={{Model}} /></template>);
+    await render(<template><Select @model={{Model}} /></template>);
     await click('.es-arrow');
 
     bringInView('.es-options', '.es-option', 20);
@@ -26,7 +26,7 @@ module('Integration | Utility | view', function (hooks) {
   test('it scrolls up to an option above what is shown', async function (assert) {
     assert.expect(1);
 
-    await render(<template><XSelect @model={{Model}} /></template>);
+    await render(<template><Select @model={{Model}} /></template>);
     await click('.es-arrow');
 
     let dropdown = find('.es-options');
@@ -43,7 +43,7 @@ module('Integration | Utility | view', function (hooks) {
   test('it leaves the dropdown alone when the option is already shown', async function (assert) {
     assert.expect(1);
 
-    await render(<template><XSelect @model={{Model}} /></template>);
+    await render(<template><Select @model={{Model}} /></template>);
     await click('.es-arrow');
 
     bringInView('.es-options', '.es-option', 2);
@@ -57,7 +57,7 @@ module('Integration | Utility | view', function (hooks) {
   test('it defaults to the first match', async function (assert) {
     assert.expect(1);
 
-    await render(<template><XSelect @model={{Model}} /></template>);
+    await render(<template><Select @model={{Model}} /></template>);
     await click('.es-arrow');
 
     let dropdown = find('.es-options');
@@ -74,7 +74,7 @@ module('Integration | Utility | view', function (hooks) {
   test('it does nothing without the dropdown or the option', async function (assert) {
     assert.expect(1);
 
-    await render(<template><XSelect @model={{Model}} /></template>);
+    await render(<template><Select @model={{Model}} /></template>);
     await click('.es-arrow');
 
     bringInView('.missing', '.es-option', 20);

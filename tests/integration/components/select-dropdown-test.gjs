@@ -7,7 +7,7 @@ import Component from '@glimmer/component';
 import { setupRenderingTest } from 'ember-qunit';
 import SelectDropdown from '#src/components/select-dropdown.gjs';
 import SelectDropdownGroup from '#src/components/select-dropdown-group.gjs';
-import XSelect from '#src/components/x-select.gjs';
+import Select from '#src/components/select.gjs';
 import { module, test } from 'qunit';
 
 const FlatModel = ['Amarillo', 'Azul', 'Blanco', 'Naranja', 'Negro', 'Rojo', 'Rosa', 'Verde'];
@@ -65,7 +65,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it matches anywhere in the label, ignoring case', async function (assert) {
       assert.expect(3);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
 
       await fillIn('input', 'UL');
       assert.deepEqual(options(), ['Azul']);
@@ -80,7 +80,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it matches the label of objects', async function (assert) {
       assert.expect(2);
 
-      await render(<template><XSelect @model={{ObjectModel}} /></template>);
+      await render(<template><Select @model={{ObjectModel}} /></template>);
 
       await fillIn('input', 'CITROË');
       assert.deepEqual(options(), ['Citroën']);
@@ -96,7 +96,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       const onSelect = (...args) => selections.push(args);
       const model = [0, 5, 10, 25];
 
-      await render(<template><XSelect @model={{model}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{model}} @onSelect={{onSelect}} /></template>);
 
       await fillIn('input', '5');
       assert.deepEqual(options(), ['5', '25']);
@@ -116,7 +116,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       let selections = [];
       const onSelect = (...args) => selections.push(args);
 
-      await render(<template><XSelect @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
       await fillIn('input', 'zzz');
 
@@ -138,7 +138,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it shows everything again once the search is emptied', async function (assert) {
       assert.expect(4);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
 
       await fillIn('input', 'az');
 
@@ -154,7 +154,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it keeps the element of an option for as long as it matches', async function (assert) {
       assert.expect(3);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
 
       await fillIn('input', 'a');
 
@@ -174,7 +174,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       const value = 'Azul';
 
-      await render(<template><XSelect @model={{FlatModel}} @value={{value}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @value={{value}} /></template>);
 
       assert.dom('input').hasValue('Azul');
 
@@ -194,7 +194,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       const state = trackedObject({ model: FlatModel });
 
-      await render(<template><XSelect @model={{state.model}} /></template>);
+      await render(<template><Select @model={{state.model}} /></template>);
 
       await fillIn('input', 'r');
       await triggerEvent(findOption('Rojo'), 'mouseenter');
@@ -220,7 +220,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       let selections = [];
       const onSelect = (...args) => selections.push(args);
 
-      await render(<template><XSelect @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
       await fillIn('input', 'n');
 
@@ -240,7 +240,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       let selections = [];
       const onSelect = (...args) => selections.push(args);
 
-      await render(<template><XSelect @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
       await click('.es-arrow');
 
       assert.deepEqual(highlighted(), []);
@@ -258,7 +258,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       let selections = [];
       const onSelect = (...args) => selections.push(args);
 
-      await render(<template><XSelect @freeText={{true}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @freeText={{true}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
       await fillIn('input', 'az');
 
@@ -274,7 +274,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it keeps a single highlight when mixing hover and arrow keys', async function (assert) {
       assert.expect(8);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
 
       await fillIn('input', 'a');
 
@@ -304,7 +304,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('arrow keys only move through the matches', async function (assert) {
       assert.expect(5);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
 
       await fillIn('input', 'ro');
 
@@ -325,7 +325,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('ArrowUp starts from the last option when nothing is highlighted', async function (assert) {
       assert.expect(2);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
       await click('.es-arrow');
 
       await triggerKeyEvent('input', 'keydown', 'ArrowUp');
@@ -341,7 +341,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       let selections = [];
       const onSelect = (...args) => selections.push(args);
 
-      await render(<template><XSelect @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
       await click('.es-arrow');
 
       await triggerEvent(findOption('Naranja'), 'mouseenter');
@@ -354,7 +354,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it forgets the highlight when the dropdown is closed', async function (assert) {
       assert.expect(3);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
       await click('.es-arrow');
       await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
@@ -374,7 +374,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       const onSelect = (...args) => selections.push(args);
       const state = trackedObject({ model: FlatModel });
 
-      await render(<template><XSelect @model={{state.model}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{state.model}} @onSelect={{onSelect}} /></template>);
       await click('.es-arrow');
       await triggerKeyEvent('input', 'keydown', 'ArrowDown');
 
@@ -394,7 +394,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it keeps the input focused when pressing the mouse on an option', async function (assert) {
       assert.expect(1);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
       await click('.es-arrow');
 
       let event = new MouseEvent('mousedown', { bubbles: true, cancelable: true });
@@ -410,7 +410,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       const state = trackedObject({ values: [ObjectModel.at(5), ObjectModel.at(6)] });
 
-      await render(<template><XSelect @model={{ObjectModel}} @values={{state.values}} /></template>);
+      await render(<template><Select @model={{ObjectModel}} @values={{state.values}} /></template>);
       await click('.es-arrow');
 
       assert.deepEqual(options(), ['Alfa Romeo', 'Audi', 'Citroën', 'Fiat', 'Opel', 'Skoda']);
@@ -437,7 +437,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       const onSelect = (value, option) => (state.values = [...state.values, option]);
 
       await render(
-        <template><XSelect @model={{ObjectModel}} @values={{state.values}} @onSelect={{onSelect}} /></template>,
+        <template><Select @model={{ObjectModel}} @values={{state.values}} @onSelect={{onSelect}} /></template>,
       );
 
       await fillIn('input', 'a');
@@ -460,7 +460,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it only searches the options, not the group names', async function (assert) {
       assert.expect(5);
 
-      await render(<template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
+      await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
 
       await fillIn('input', 'fruit');
 
@@ -481,7 +481,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       const onSelect = (...args) => selections.push(args);
 
       await render(
-        <template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @onSelect={{onSelect}} /></template>,
+        <template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @onSelect={{onSelect}} /></template>,
       );
 
       await fillIn('input', 'an');
@@ -511,7 +511,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       const values = [GroupModel.at(1), GroupModel.at(2), GroupModel.at(5)];
 
       await render(
-        <template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @values={{values}} /></template>,
+        <template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @values={{values}} /></template>,
       );
       await click('.es-arrow');
 
@@ -533,7 +533,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
     test('it keeps the elements of a group and of an option for as long as they match', async function (assert) {
       assert.expect(4);
 
-      await render(<template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
+      await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
 
       await fillIn('input', 'an');
 
@@ -556,7 +556,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       const values = [GroupModel.at(1), GroupModel.at(2), GroupModel.at(3)];
 
       await render(
-        <template><XSelect @dropdown={{SelectDropdownGroup}} @model={{model}} @values={{values}} /></template>,
+        <template><Select @dropdown={{SelectDropdownGroup}} @model={{model}} @values={{values}} /></template>,
       );
       await click('.es-arrow');
 
@@ -610,7 +610,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
       }
 
       await render(
-        <template><XSelect @dropdown={{CustomDropdown}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>,
+        <template><Select @dropdown={{CustomDropdown}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>,
       );
 
       await fillIn('input', 'ro');
@@ -656,7 +656,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
         { value: 3, label: 'Three', hint: 'tres' },
       ];
 
-      await render(<template><XSelect @dropdown={{HintDropdown}} @model={{model}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @dropdown={{HintDropdown}} @model={{model}} @onSelect={{onSelect}} /></template>);
 
       await fillIn('input', 't');
 
