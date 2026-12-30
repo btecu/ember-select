@@ -218,12 +218,13 @@ module('Integration | Component | x-select', function (hooks) {
   });
 
   test('it disables input when disabled=true', async function (assert) {
-    assert.expect(3);
+    assert.expect(4);
 
-    await render(hbs`<XSelect @disabled={{true}} />`);
+    await render(hbs`<XSelect @disabled={{true}} @value="Azul" />`);
 
     assert.dom('.es-control').exists();
     assert.dom('.es-arrow').doesNotExist();
+    assert.dom('.es-clear-zone').doesNotExist();
     assert.dom('input').isDisabled();
   });
 
