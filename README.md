@@ -106,7 +106,7 @@ Sets the focus on the element.
 Default: `true`  
 Accepts: `boolean`  
 Enable search.  
-Disabling will result in a standard `select` dropdown.
+Disabling will result in a standard `select` dropdown, which opens on focus.
 
 #### disabled
 Default: `false`  

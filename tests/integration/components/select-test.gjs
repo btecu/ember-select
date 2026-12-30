@@ -488,11 +488,23 @@ module('Integration | Component | select', function (hooks) {
     assert.dom('input').hasAttribute('readonly');
     assert.dom('.es-options').doesNotExist();
 
-    // Clicking still opens dropdown, since `openOnFocus: true` when `canSearch: false`
-    await click('.es-arrow');
+    // There is nothing to type, so it opens on focus
+    await click('.es-control');
 
     assert.dom('.es-options').exists('Dropdown appears on click even if not searchable');
     assert.dom('.es-options .es-option:first-child').hasText('Amarillo');
+  });
+
+  test('it opens on focus when canSearch=false', async function (assert) {
+    assert.expect(2);
+
+    await render(<template><Select @model={{FlatModel}} @canSearch={{false}} /></template>);
+
+    await focus('input');
+    assert.dom('.es-options').exists();
+
+    await triggerKeyEvent('input', 'keydown', 'Escape');
+    assert.dom('.es-options').doesNotExist('Escape still closes it');
   });
 
   test('it calls `onChange` when input value changes', async function (assert) {
