@@ -573,6 +573,18 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.deepEqual(groups(), ['Nuts', 'Fruit', 'Vegetable']);
       assert.deepEqual(options(), ['Cucumber', 'Eggplant', 'Garlic']);
     });
+
+    test('it stays open when clicking a group name', async function (assert) {
+      assert.expect(2);
+
+      await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
+      await click('.es-arrow');
+
+      await click('.es-options .es-group');
+
+      assert.deepEqual(groups(), ['Fruit', 'Vegetable'], 'Dropdown is still open');
+      assert.dom('input').isFocused();
+    });
   });
 
   module('custom dropdown', function () {
