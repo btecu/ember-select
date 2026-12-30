@@ -78,16 +78,6 @@ const config = [
     rules: {
       // require relative imports use full extensions
       'import/extensions': ['error', 'always', { ignorePackages: true }],
-
-      // Remove once fixed
-      'ember/classic-decorator-hooks': 0,
-      'ember/classic-decorator-no-classic-methods': 0,
-      'ember/no-classic-components': 0,
-      'ember/no-component-lifecycle-hooks': 0,
-      'ember/no-computed-properties-in-native-classes': 0,
-      'ember/no-get': 0,
-      'ember/no-runloop': 0,
-      'ember/require-tagless-components': 0,
     },
   },
   /**

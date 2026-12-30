@@ -4,7 +4,6 @@ import { on } from '@ember/modifier';
 import { action, get } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { tracked } from '@glimmer/tracking';
-import { next } from '@ember/runloop';
 import SelectDropdown from './select-dropdown.gjs';
 import { isBlank } from '../utils/blank.js';
 import '../css/x-select.css';
@@ -88,14 +87,6 @@ export default class SelectComponent extends Component {
     let { label } = this.retrieveOption(this.args.value);
 
     return label;
-  }
-
-  constructor() {
-    super(...arguments);
-
-    if (this.hasValue) {
-      next(this, () => this.setOption(this.args.value));
-    }
   }
 
   @action

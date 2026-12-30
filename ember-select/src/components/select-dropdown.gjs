@@ -3,7 +3,6 @@ import { cached, tracked } from '@glimmer/tracking';
 import { fn } from '@ember/helper';
 import { on } from '@ember/modifier';
 import { action } from '@ember/object';
-import { next } from '@ember/runloop';
 
 import { buildTree } from '../utils/tree.js';
 import { bringInView } from '../utils/view.js';
@@ -136,7 +135,7 @@ export default class SelectDropdownComponent extends Component {
       this.selected = this.options.at(index + 1) ?? this.options.at(0);
     }
 
-    next(this, bringInView, '.es-options', '.es-highlight');
+    bringInView('.es-options', '.es-option', this.options.indexOf(this.selected));
   }
 
   <template>
