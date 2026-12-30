@@ -1588,6 +1588,29 @@ module('Integration | Component | x-select', function (hooks) {
       assert.strictEqual(this.value, 'Caqui');
     });
 
+    test('reverts cleared input on Enter when `onCreate` is set', async function (assert) {
+      assert.expect(2);
+
+      this.set('model', FlatModel);
+      this.set('onCreate', (option) => assert.step(`onCreate: "${option}"`));
+
+      await render(hbs`
+        <XSelect
+          @freeText={{true}}
+          @model={{this.model}}
+          @required={{true}}
+          @value="Azul"
+          @onCreate={{this.onCreate}}
+        />
+      `);
+
+      await fillIn('input', '');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+
+      assert.dom('input').hasValue('Azul');
+      assert.verifySteps([], 'onCreate is not called');
+    });
+
     test('reverts cleared input on blur if previously set, even when freeText=true', async function (assert) {
       assert.expect(4);
 
