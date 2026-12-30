@@ -1,10 +1,13 @@
 import Component from '@glimmer/component';
 import { cached, tracked } from '@glimmer/tracking';
+import { fn } from '@ember/helper';
+import { on } from '@ember/modifier';
 import { action } from '@ember/object';
 import { next } from '@ember/runloop';
 
 import { buildTree } from '../utils/tree.js';
 import { bringInView } from '../utils/view.js';
+import SelectDropdownOption from './select-dropdown-option.gjs';
 
 export default class SelectDropdownComponent extends Component {
   @tracked highlight = null;
@@ -135,4 +138,16 @@ export default class SelectDropdownComponent extends Component {
 
     next(this, bringInView, '.es-options', '.es-highlight');
   }
+
+  <template>
+    {{#each this.options as |option|}}
+      <SelectDropdownOption
+        @model={{option}}
+        @isSelected={{this.isSelected option}}
+        {{on "click" (fn this.select option)}}
+        {{on "mousedown" this.mouseDown}}
+        {{on "mouseenter" (fn this.hover option)}}
+      />
+    {{/each}}
+  </template>
 }

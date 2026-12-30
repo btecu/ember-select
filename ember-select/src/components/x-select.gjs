@@ -1,9 +1,11 @@
 import Component from '@glimmer/component';
+import { fn } from '@ember/helper';
+import { on } from '@ember/modifier';
 import { action, get } from '@ember/object';
 import { guidFor } from '@ember/object/internals';
 import { tracked } from '@glimmer/tracking';
 import { next } from '@ember/runloop';
-import SelectDropdown from './select-dropdown.js';
+import SelectDropdown from './select-dropdown.gjs';
 import { isBlank } from '../utils/blank.js';
 import '../css/x-select.css';
 
@@ -99,7 +101,7 @@ export default class SelectComponent extends Component {
   @action
   blur() {
     if (this.isDirty) {
-      // Clear unallowed input in strict single mode
+      // Clear disallowed input in strict single mode
       let option = this.args.freeText ? this.token : '';
 
       this.isDirty = false;
@@ -335,4 +337,76 @@ export default class SelectComponent extends Component {
       }
     }
   }
+
+  <template>
+    <div class="ember-select
+        {{unless this.canSearch "es-select"}}
+        {{if @disabled "es-disabled"}}
+        {{if this.isFocus "es-focus"}}
+        {{if this.isOpen "es-open"}}
+        {{if this.isMultiple "es-multiple"}}
+      "
+      ...attributes
+    >
+      <div class="es-control" {{on "click" this.focus}} {{on "mousedown" this.keepFocus}}>
+        <div class="es-input">
+          {{#if this.hasValues}}
+            <span class="es-selections">
+              {{#each @values as |option|}}
+                <span {{on "click" (fn this.remove option)}}>
+                  <span data-test-label>
+                    {{if (get option this.labelKey) (get option this.labelKey) option}}
+                  </span>
+                  ×
+                </span>
+              {{/each}}
+            </span>
+          {{/if}}
+
+          <input
+            autocomplete="off"
+            autofocus={{this.autofocus}}
+            disabled={{@disabled}}
+            id={{this.inputId}}
+            placeholder={{if this.hasValues "" this.placeholder}}
+            readonly={{unless this.canSearch "readonly"}}
+            type="text"
+            value={{this.value}}
+            onblur={{this.blur}}
+            onfocus={{this.focus}}
+            oninput={{this.changeInput}}
+            onkeydown={{this.keydown}}
+          >
+        </div>
+
+        {{#if this.canClear}}
+          <span class="es-clear-zone" title="Clear" aria-label="Clear" {{on "click" this.clear}}>
+            <span class="es-clear">&times;</span>
+          </span>
+        {{/if}}
+
+        {{#if this.hasDropdown}}
+          <span class="es-arrow-zone" {{on "click" this.onDropdown}}>
+            <span class="es-arrow"></span>
+          </span>
+        {{/if}}
+      </div>
+
+      {{#if this.isOpen}}
+        <div class="es-options">
+          <this.dropdown
+            @model={{@model}}
+            @token={{this.token}}
+            @values={{@values}}
+            @labelKey={{this.labelKey}}
+            @valueKey={{this.valueKey}}
+            @freeText={{@freeText}}
+            @shouldFilter={{this.shouldFilter}}
+            @onSelect={{this.select}}
+            @updateDropdownKeyHandler={{this.updateDropdownKeyHandler}}
+          />
+        </div>
+      {{/if}}
+    </div>
+  </template>
 }

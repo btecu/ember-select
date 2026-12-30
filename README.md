@@ -24,9 +24,9 @@ Size difference based on `Ember 7.5`:
 
 |                             | CSS      | CSS gzip | JS        | JS gzip  | Total gzip | Diff gzip |
 |-----------------------------|----------|----------|-----------|----------|------------|-----------|
-| `ember-select`              | 3.16 KB  | 1.07 KB  | 12.57 KB  | 3.13 KB  | 4.20 KB    | -         |
-| `ember-headlessui` 0.19.1   | 0        | 0        | 33.84 KB  | 8.73 KB  | 8.73 KB    | +108%     |
-| `ember-power-select` 9.0.7  | 11.59 KB | 1.82 KB  | 111.21 KB | 28.20 KB | 30.02 KB   | +615%     |
+| `ember-select`              | 3.14 KB  | 1.07 KB  | 10.38 KB  | 2.78 KB  | 3.85 KB    | -         |
+| `ember-headlessui` 0.19.1   | 0        | 0        | 33.84 KB  | 8.73 KB  | 8.73 KB    | +127%     |
+| `ember-power-select` 9.0.7  | 11.59 KB | 1.82 KB  | 111.21 KB | 28.20 KB | 30.02 KB   | +680%     |
 
 Measured in December 2026, as what a searchable select adds to the production build (Vite) of the same app.
 It includes the default styles and everything the addon depends on.
@@ -35,7 +35,7 @@ It includes the default styles and everything the addon depends on.
 
 ## Compatibility
 
-- Ember 5.12 or above
+- Ember 6.12 or above
 - Embroider or `ember-auto-import` 2 or above
 
 
