@@ -158,7 +158,7 @@ export default class SelectComponent extends Component {
 
   @action
   keepFocus(event) {
-    // Arrow and clear buttons or a selection blurs the input causing the dropdown to close and reset
+    // Anything else that is pressed would blur the input, causing the dropdown to close and reset
     if (event.target !== this.input) {
       event.preventDefault();
     }
@@ -385,7 +385,7 @@ export default class SelectComponent extends Component {
       </div>
 
       {{#if this.isOpen}}
-        <div class="es-options">
+        <div class="es-options" {{on "mousedown" this.keepFocus}}>
           <this.dropdown
             @model={{@model}}
             @token={{this.token}}
