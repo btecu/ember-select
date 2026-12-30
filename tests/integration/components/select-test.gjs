@@ -16,7 +16,7 @@ import {
 } from '@ember/test-helpers';
 import { setupRenderingTest } from 'ember-qunit';
 import SelectDropdownGroup from '#src/components/select-dropdown-group.gjs';
-import XSelect from '#src/components/x-select.gjs';
+import Select from '#src/components/select.gjs';
 import { module, test } from 'qunit';
 import { selectOption } from '../../helpers/ember-select';
 
@@ -39,13 +39,13 @@ const ObjectModel = [
   { value: 7, label: 'Skoda' },
 ];
 
-module('Integration | Component | x-select', function (hooks) {
+module('Integration | Component | select', function (hooks) {
   setupRenderingTest(hooks);
 
   test('it renders basic structure', async function (assert) {
     assert.expect(4);
 
-    await render(<template><XSelect /></template>);
+    await render(<template><Select /></template>);
 
     assert.dom('.ember-select').exists('Container exists');
     assert.dom('.es-control input[type="text"]').exists('Input exists');
@@ -56,7 +56,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it passes in class and other attributes', async function (assert) {
     assert.expect(3);
 
-    await render(<template><XSelect class="test-class" data-test-id="test-id" /></template>);
+    await render(<template><Select class="test-class" data-test-id="test-id" /></template>);
 
     assert.dom('.ember-select').exists('Container exists');
     assert.dom('.ember-select').hasClass('test-class');
@@ -66,7 +66,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it renders with flat array model', async function (assert) {
     assert.expect(4);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
 
     await click('.es-arrow');
 
@@ -79,7 +79,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it renders with object array model', async function (assert) {
     assert.expect(4);
 
-    await render(<template><XSelect @model={{ObjectModel}} /></template>);
+    await render(<template><Select @model={{ObjectModel}} /></template>);
 
     await click('.es-arrow');
 
@@ -94,7 +94,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     const state = trackedObject({ model: FlatModel });
 
-    await render(<template><XSelect @model={{state.model}} /></template>);
+    await render(<template><Select @model={{state.model}} /></template>);
     await click('.es-arrow');
 
     assert.dom('.es-options .es-option').exists({ count: FlatModel.length });
@@ -124,7 +124,7 @@ module('Integration | Component | x-select', function (hooks) {
     let subsetModelOne = ObjectModel.slice(0, 2);
     const state = trackedObject({ model: subsetModelOne });
 
-    await render(<template><XSelect @model={{state.model}} /></template>);
+    await render(<template><Select @model={{state.model}} /></template>);
     await click('.es-arrow');
 
     assert.dom('.es-options .es-option').exists({ count: subsetModelOne.length });
@@ -157,7 +157,7 @@ module('Integration | Component | x-select', function (hooks) {
       assert.true(isSelected);
     };
 
-    await render(<template><XSelect @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
     await selectOption('.ember-select', 'Azul');
 
@@ -175,7 +175,7 @@ module('Integration | Component | x-select', function (hooks) {
       assert.true(isSelected);
     };
 
-    await render(<template><XSelect @model={{ObjectModel}} @onSelect={{onSelect}} /></template>);
+    await render(<template><Select @model={{ObjectModel}} @onSelect={{onSelect}} /></template>);
 
     await selectOption('.ember-select', opelRecord.label);
 
@@ -195,7 +195,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     await render(
       <template>
-        <XSelect @labelKey="name" @model={{CustomObjectModel}} @valueKey="id" @onSelect={{onSelect}} />
+        <Select @labelKey="name" @model={{CustomObjectModel}} @valueKey="id" @onSelect={{onSelect}} />
       </template>,
     );
 
@@ -211,7 +211,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it displays placeholder', async function (assert) {
     assert.expect(1);
 
-    await render(<template><XSelect @placeholder="Select a Car" /></template>);
+    await render(<template><Select @placeholder="Select a Car" /></template>);
 
     assert.dom('input').hasAttribute('placeholder', 'Select a Car');
   });
@@ -219,7 +219,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it passes the id to the input element', async function (assert) {
     assert.expect(1);
 
-    await render(<template><XSelect @inputId="select86" /></template>);
+    await render(<template><Select @inputId="select86" /></template>);
 
     assert.dom('input').hasAttribute('id', 'select86');
   });
@@ -227,7 +227,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it disables input when disabled=true', async function (assert) {
     assert.expect(4);
 
-    await render(<template><XSelect @disabled={{true}} @value="Azul" /></template>);
+    await render(<template><Select @disabled={{true}} @value="Azul" /></template>);
 
     assert.dom('.es-control').exists();
     assert.dom('.es-arrow').doesNotExist();
@@ -240,7 +240,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     const onBlur = () => assert.step('onBlur');
 
-    await render(<template><XSelect @model={{FlatModel}} @disabled={{true}} @onBlur={{onBlur}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @disabled={{true}} @onBlur={{onBlur}} /></template>);
 
     await click('.es-control');
 
@@ -253,7 +253,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     const state = trackedObject({ disabled: false });
 
-    await render(<template><XSelect @model={{FlatModel}} @disabled={{state.disabled}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @disabled={{state.disabled}} /></template>);
 
     await click('.es-arrow');
     assert.dom('.es-options').exists();
@@ -270,7 +270,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     const state = trackedObject({ value: FlatModel.at(1) });
 
-    await render(<template><XSelect @model={{FlatModel}} @value={{state.value}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @value={{state.value}} /></template>);
 
     assert.dom('input').hasValue(FlatModel.at(1), 'Initial value is displayed');
 
@@ -295,7 +295,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     const state = trackedObject({ value: null });
 
-    await render(<template><XSelect @model={{FlatModel}} @value={{state.value}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @value={{state.value}} /></template>);
 
     await fillIn('input', 'az');
     await triggerKeyEvent('input', 'keydown', 'Enter');
@@ -318,7 +318,7 @@ module('Integration | Component | x-select', function (hooks) {
 
     const state = trackedObject({ values: [FlatModel.at(0), FlatModel.at(2)] });
 
-    await render(<template><XSelect @model={{FlatModel}} @values={{state.values}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @values={{state.values}} /></template>);
 
     assert.dom('.es-selections > span').exists({ count: 2 }, 'Initial values are displayed');
     assert.dom('.es-selections span:nth-child(1) [data-test-label]').hasText(FlatModel.at(0));
@@ -345,9 +345,7 @@ module('Integration | Component | x-select', function (hooks) {
     };
 
     await render(
-      <template>
-        {{#unless state.isRemoved}}<XSelect @model={{FlatModel}} @onSelect={{onSelect}} />{{/unless}}
-      </template>,
+      <template>{{#unless state.isRemoved}}<Select @model={{FlatModel}} @onSelect={{onSelect}} />{{/unless}}</template>,
     );
 
     await fillIn('input', 'az');
@@ -369,11 +367,11 @@ module('Integration | Component | x-select', function (hooks) {
     await render(
       <template>
         <div data-test-one>
-          <XSelect @model={{modelOne}} @value={{state.valueOne}} @onSelect={{onSelectOne}} />
+          <Select @model={{modelOne}} @value={{state.valueOne}} @onSelect={{onSelectOne}} />
         </div>
 
         <div data-test-two>
-          <XSelect @model={{modelTwo}} @value={{state.valueTwo}} @onSelect={{onSelectTwo}} />
+          <Select @model={{modelTwo}} @value={{state.valueTwo}} @onSelect={{onSelectTwo}} />
         </div>
       </template>,
     );
@@ -421,7 +419,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it autofocuses input when autofocus=true', async function (assert) {
     assert.expect(1);
 
-    await render(<template><XSelect @autofocus={{true}} /></template>);
+    await render(<template><Select @autofocus={{true}} /></template>);
 
     assert.dom('input').hasAttribute('autofocus');
   });
@@ -429,7 +427,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it does not opens dropdown on focus', async function (assert) {
     assert.expect(2);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
 
     assert.dom('.es-options').doesNotExist('Dropdown initially hidden');
 
@@ -441,7 +439,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it opens dropdown on down arrow when input is focused', async function (assert) {
     assert.expect(2);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
 
     await focus('input');
     assert.dom('.es-options').doesNotExist('Dropdown initially closed');
@@ -454,7 +452,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it opens dropdown on focus when openOnFocus=true', async function (assert) {
     assert.expect(2);
 
-    await render(<template><XSelect @model={{FlatModel}} @openOnFocus={{true}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @openOnFocus={{true}} /></template>);
 
     assert.dom('.es-options').doesNotExist('Dropdown initially hidden');
 
@@ -466,7 +464,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it closes the dropdown when clicking on the arrow again', async function (assert) {
     assert.expect(5);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
 
     await focus('input');
     await click('.es-arrow');
@@ -484,7 +482,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it behaves like a native select when canSearch=false', async function (assert) {
     assert.expect(5);
 
-    await render(<template><XSelect @model={{FlatModel}} @canSearch={{false}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @canSearch={{false}} /></template>);
 
     assert.dom('input').exists();
     assert.dom('input').hasAttribute('readonly');
@@ -506,7 +504,7 @@ module('Integration | Component | x-select', function (hooks) {
       assert.strictEqual(value, typedValue, 'onChange called with input value');
     };
 
-    await render(<template><XSelect @onChange={{onChange}} /></template>);
+    await render(<template><Select @onChange={{onChange}} /></template>);
     await fillIn('input', typedValue);
   });
 
@@ -519,7 +517,7 @@ module('Integration | Component | x-select', function (hooks) {
       assert.true(typedValue.startsWith(value));
     };
 
-    await render(<template><XSelect @onChange={{onChange}} /></template>);
+    await render(<template><Select @onChange={{onChange}} /></template>);
     await typeIn('input', typedValue);
   });
 
@@ -530,7 +528,7 @@ module('Integration | Component | x-select', function (hooks) {
       assert.ok(true, 'onBlur called');
     };
 
-    await render(<template><XSelect @onBlur={{onBlur}} /></template>);
+    await render(<template><Select @onBlur={{onBlur}} /></template>);
 
     await focus('input');
     await blur('input');
@@ -539,7 +537,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it filters options based on search input', async function (assert) {
     assert.expect(7);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
 
     await fillIn('input', 'az');
 
@@ -562,7 +560,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('hover highlights options', async function (assert) {
     assert.expect(10);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
     await click('.es-arrow');
 
     assert.dom('.es-options .es-option .es-highlight').doesNotExist();
@@ -586,7 +584,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it maintains correct hover states when filtering options by changing the input', async function (assert) {
     assert.expect(12);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
 
     await fillIn('input', 'az');
 
@@ -619,7 +617,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it shows the clear button', async function (assert) {
     assert.expect(9);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
 
     assert.dom('input').hasValue('');
     assert.dom('.es-clear').doesNotExist();
@@ -641,7 +639,7 @@ module('Integration | Component | x-select', function (hooks) {
   test('it clears input when clicking on the clear button', async function (assert) {
     assert.expect(4);
 
-    await render(<template><XSelect @model={{FlatModel}} /></template>);
+    await render(<template><Select @model={{FlatModel}} /></template>);
 
     await fillIn('input', 'Naranja');
     assert.dom('input').hasValue('Naranja');
@@ -662,7 +660,7 @@ module('Integration | Component | x-select', function (hooks) {
     const onClear = () => assert.step('onClear');
     const onSelect = (value) => assert.step(`onSelect: "${value}"`);
 
-    await render(<template><XSelect @model={{FlatModel}} @onClear={{onClear}} @onSelect={{onSelect}} /></template>);
+    await render(<template><Select @model={{FlatModel}} @onClear={{onClear}} @onSelect={{onSelect}} /></template>);
 
     await fillIn('input', 'Gris');
     await click('.es-clear-zone');
@@ -680,7 +678,7 @@ module('Integration | Component | x-select', function (hooks) {
         state.value = option;
       };
 
-      await render(<template><XSelect @model={{state.model}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{state.model}} @onSelect={{onSelect}} /></template>);
 
       assert.dom('.es-arrow').doesNotExist('No dropdown button appears when model is null');
 
@@ -711,7 +709,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const state = trackedObject({ model: null });
 
-      await render(<template><XSelect @model={{state.model}} @value={{value}} /></template>);
+      await render(<template><Select @model={{state.model}} @value={{value}} /></template>);
 
       assert.dom('input').hasValue(`${value}`, 'Input shows value before model is loaded');
       assert.dom('.es-arrow').doesNotExist('No dropdown button appears when model is null');
@@ -745,7 +743,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @model={{state.model}} @value={{state.value}} @onSelect={{onSelect}} /></template>,
+        <template><Select @model={{state.model}} @value={{state.value}} @onSelect={{onSelect}} /></template>,
       );
 
       await click('.es-arrow');
@@ -784,7 +782,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const state = trackedObject({ model: null });
 
-      await render(<template><XSelect @model={{state.model}} @openOnFocus={{true}} /></template>);
+      await render(<template><Select @model={{state.model}} @openOnFocus={{true}} /></template>);
 
       await focus('input');
       await fillIn('input', 'Au');
@@ -820,9 +818,7 @@ module('Integration | Component | x-select', function (hooks) {
         state.value = value;
       };
 
-      await render(
-        <template><XSelect @model={{state.model}} @openOnFocus={{true}} @onSelect={{onSelect}} /></template>,
-      );
+      await render(<template><Select @model={{state.model}} @openOnFocus={{true}} @onSelect={{onSelect}} /></template>);
 
       assert.dom('.es-options').doesNotExist();
 
@@ -871,7 +867,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('Arrows navigate options', async function (assert) {
       assert.expect(8);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
       await click('.es-arrow');
 
       assert.dom('.es-options .es-option .es-highlight').doesNotExist('No option initially active');
@@ -915,7 +911,7 @@ module('Integration | Component | x-select', function (hooks) {
         { value: 'l', label: 'Large', size: 2 },
       ];
 
-      await render(<template><XSelect @model={{model}} /></template>);
+      await render(<template><Select @model={{model}} /></template>);
       await click('.es-arrow');
 
       await triggerKeyEvent('input', 'keydown', 'ArrowDown');
@@ -935,7 +931,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const model = Array.from({ length: 30 }, (_, index) => `Option ${index}`);
 
-      await render(<template><XSelect @model={{model}} /></template>);
+      await render(<template><Select @model={{model}} /></template>);
       await click('.es-arrow');
 
       // Wrap around to the last option
@@ -954,7 +950,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const model = Array.from({ length: 30 }, (_, index) => `Option ${index}`);
 
-      await render(<template><XSelect @model={{model}} /></template>);
+      await render(<template><Select @model={{model}} /></template>);
       await click('.es-arrow');
 
       for (let step = 0; step < 12; step++) {
@@ -986,7 +982,7 @@ module('Integration | Component | x-select', function (hooks) {
         assert.strictEqual(value, 'Azul', 'onSelect called with correct value on Enter');
       };
 
-      await render(<template><XSelect @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
       await click('.es-arrow');
 
@@ -1004,7 +1000,7 @@ module('Integration | Component | x-select', function (hooks) {
         assert.strictEqual(value, 'Azul', 'onSelect called with correct value on Tab');
       };
 
-      await render(<template><XSelect @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
       await click('.es-arrow');
 
@@ -1018,7 +1014,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('Escape closes dropdown', async function (assert) {
       assert.expect(2);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
       await click('.es-arrow');
 
       assert.dom('.es-options').exists('Dropdown is open');
@@ -1031,7 +1027,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('Escape clears the search and closes dropdown when `onSelect` is not set', async function (assert) {
       assert.expect(4);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
 
       await fillIn('input', 'az');
 
@@ -1054,7 +1050,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const values = ['Azul', 'Rojo'];
 
-      await render(<template><XSelect @model={{FlatModel}} @values={{values}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @values={{values}} /></template>);
 
       assert.dom('.es-selections > span').exists({ count: 2 }, 'Renders pre-selected options');
 
@@ -1069,7 +1065,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const values = [ObjectModel.at(5), ObjectModel.at(6)];
 
-      await render(<template><XSelect @model={{ObjectModel}} @values={{values}} /></template>);
+      await render(<template><Select @model={{ObjectModel}} @values={{values}} /></template>);
 
       assert.dom('.es-selections > span').exists({ count: 2 }, 'Renders pre-selected options');
 
@@ -1082,7 +1078,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const values = ['Azul', 'Rojo'];
 
-      await render(<template><XSelect @model={{FlatModel}} @values={{values}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @values={{values}} /></template>);
       await click('.es-arrow');
 
       assert.dom('.es-options .es-option').exists({ count: 6 }, 'Dropdown shows only the options left');
@@ -1099,7 +1095,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @model={{FlatModel}} @values={{state.values}} @onSelect={{onSelect}} /></template>,
+        <template><Select @model={{FlatModel}} @values={{state.values}} @onSelect={{onSelect}} /></template>,
       );
 
       await selectOption('.ember-select', 'Blanco');
@@ -1124,7 +1120,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @model={{FlatModel}} @values={{state.values}} @onSelect={{onSelect}} /></template>,
+        <template><Select @model={{FlatModel}} @values={{state.values}} @onSelect={{onSelect}} /></template>,
       );
 
       await click('.es-arrow');
@@ -1146,7 +1142,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @model={{FlatModel}} @values={{state.values}} @onRemove={{onRemove}} /></template>,
+        <template><Select @model={{FlatModel}} @values={{state.values}} @onRemove={{onRemove}} /></template>,
       );
 
       assert.dom('.es-selections > span').exists({ count: 2 });
@@ -1171,7 +1167,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @model={{FlatModel}} @values={{state.values}} @onBlur={{onBlur}} @onRemove={{onRemove}} />
+          <Select @model={{FlatModel}} @values={{state.values}} @onBlur={{onBlur}} @onRemove={{onRemove}} />
         </template>,
       );
 
@@ -1196,7 +1192,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @model={{FlatModel}} @values={{state.values}} @onRemove={{onRemove}} /></template>,
+        <template><Select @model={{FlatModel}} @values={{state.values}} @onRemove={{onRemove}} /></template>,
       );
 
       assert.dom('.es-selections > span').exists({ count: 2 });
@@ -1218,7 +1214,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @model={{FlatModel}} @values={{state.values}} @onRemove={{onRemove}} /></template>,
+        <template><Select @model={{FlatModel}} @values={{state.values}} @onRemove={{onRemove}} /></template>,
       );
 
       await fillIn('input', 'r');
@@ -1236,7 +1232,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @disabled={{true}} @model={{FlatModel}} @values={{values}} @onRemove={{onRemove}} />
+          <Select @disabled={{true}} @model={{FlatModel}} @values={{values}} @onRemove={{onRemove}} />
         </template>,
       );
 
@@ -1260,7 +1256,7 @@ module('Integration | Component | x-select', function (hooks) {
       await render(
         <template>
           <form {{on "keydown" onKeydown}}>
-            <XSelect
+            <Select
               @freeText={{true}}
               @model={{FlatModel}}
               @values={{state.values}}
@@ -1306,7 +1302,7 @@ module('Integration | Component | x-select', function (hooks) {
       // TODO: Make `freeText` implicit
       await render(
         <template>
-          <XSelect @freeText={{true}} @model={{FlatModel}} @values={{state.values}} @onCreate={{onCreate}} />
+          <Select @freeText={{true}} @model={{FlatModel}} @values={{state.values}} @onCreate={{onCreate}} />
         </template>,
       );
 
@@ -1332,7 +1328,7 @@ module('Integration | Component | x-select', function (hooks) {
         assert.ok(true, 'onClear was called');
       };
 
-      await render(<template><XSelect @model={{FlatModel}} @values={{values}} @onClear={{onClear}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @values={{values}} @onClear={{onClear}} /></template>);
 
       await fillIn('input', 'Gris');
       await triggerKeyEvent('input', 'keydown', 'Escape');
@@ -1351,7 +1347,7 @@ module('Integration | Component | x-select', function (hooks) {
         assert.false(isSelected);
       };
 
-      await render(<template><XSelect @freeText={{true}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @freeText={{true}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
       await fillIn('input', customOption);
       await triggerKeyEvent('input', 'keydown', 'Enter');
@@ -1370,7 +1366,7 @@ module('Integration | Component | x-select', function (hooks) {
         assert.false(isSelected);
       };
 
-      await render(<template><XSelect @freeText={{true}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @freeText={{true}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
       await fillIn('input', customOption);
       await tab();
@@ -1387,7 +1383,7 @@ module('Integration | Component | x-select', function (hooks) {
         assert.true(isSelected);
       };
 
-      await render(<template><XSelect @freeText={{true}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
+      await render(<template><Select @freeText={{true}} @model={{FlatModel}} @onSelect={{onSelect}} /></template>);
 
       await fillIn('input', 'Azu');
       await triggerKeyEvent('input', 'keydown', 'ArrowDown');
@@ -1407,7 +1403,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @freeText={{true}} @model={{FlatModel}} @value={{state.value}} @onSelect={{onSelect}} />
+          <Select @freeText={{true}} @model={{FlatModel}} @value={{state.value}} @onSelect={{onSelect}} />
         </template>,
       );
 
@@ -1429,7 +1425,7 @@ module('Integration | Component | x-select', function (hooks) {
       await render(
         <template>
           <button type="button">Before</button>
-          <XSelect @freeText={{true}} @model={{FlatModel}} @value={{value}} />
+          <Select @freeText={{true}} @model={{FlatModel}} @value={{value}} />
         </template>,
       );
 
@@ -1447,7 +1443,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const value = 'Beige';
 
-      await render(<template><XSelect @freeText={{true}} @model={{FlatModel}} @value={{value}} /></template>);
+      await render(<template><Select @freeText={{true}} @model={{FlatModel}} @value={{value}} /></template>);
 
       await focus('input');
       await triggerKeyEvent('input', 'keydown', 'Enter');
@@ -1472,7 +1468,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @model={{FlatModel}} @required={{true}} @value={{state.value}} @onSelect={{onSelect}} />
+          <Select @model={{FlatModel}} @required={{true}} @value={{state.value}} @onSelect={{onSelect}} />
         </template>,
       );
 
@@ -1498,7 +1494,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @model={{FlatModel}} @required={{true}} @value={{state.value}} @onSelect={{onSelect}} />
+          <Select @model={{FlatModel}} @required={{true}} @value={{state.value}} @onSelect={{onSelect}} />
         </template>,
       );
 
@@ -1526,7 +1522,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @model={{FlatModel}} @value={{state.value}} @required={{true}} @onSelect={{onSelect}} />
+          <Select @model={{FlatModel}} @value={{state.value}} @required={{true}} @onSelect={{onSelect}} />
         </template>,
       );
 
@@ -1548,7 +1544,7 @@ module('Integration | Component | x-select', function (hooks) {
       const onClear = () => assert.step('onClear');
 
       await render(
-        <template><XSelect @model={{FlatModel}} @required={{true}} @value="Azul" @onClear={{onClear}} /></template>,
+        <template><Select @model={{FlatModel}} @required={{true}} @value="Azul" @onClear={{onClear}} /></template>,
       );
 
       assert.dom('.es-clear-zone').doesNotExist('There is nothing to clear');
@@ -1569,7 +1565,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       const onClear = () => assert.step('onClear');
 
-      await render(<template><XSelect @model={{FlatModel}} @required={{true}} @onClear={{onClear}} /></template>);
+      await render(<template><Select @model={{FlatModel}} @required={{true}} @onClear={{onClear}} /></template>);
 
       await fillIn('input', 'Gris');
       await click('.es-clear-zone');
@@ -1579,7 +1575,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @model={{FlatModel}} @required={{true}} @values={{array "Azul"}} @onClear={{onClear}} />
+          <Select @model={{FlatModel}} @required={{true}} @values={{array "Azul"}} @onClear={{onClear}} />
         </template>,
       );
 
@@ -1598,7 +1594,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect
+          <Select
             @freeText={{true}}
             @model={{FlatModel}}
             @required={{true}}
@@ -1627,7 +1623,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @freeText={{true}} @model={{FlatModel}} @required={{true}} @value="Azul" @onCreate={{onCreate}} />
+          <Select @freeText={{true}} @model={{FlatModel}} @required={{true}} @value="Azul" @onCreate={{onCreate}} />
         </template>,
       );
 
@@ -1648,7 +1644,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect
+          <Select
             @freeText={{true}}
             @model={{FlatModel}}
             @required={{true}}
@@ -1686,7 +1682,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('renders groups and options correctly', async function (assert) {
       assert.expect(7);
 
-      await render(<template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
+      await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
       await click('.es-arrow');
 
       assert.dom('.es-options .es-groups').exists({ count: 2 }, 'Renders correct number of groups');
@@ -1712,7 +1708,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @onSelect={{onSelect}} /></template>,
+        <template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @onSelect={{onSelect}} /></template>,
       );
 
       await selectOption('.ember-select', lemonRecord.label);
@@ -1730,7 +1726,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @onSelect={{onSelect}} /></template>,
+        <template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @onSelect={{onSelect}} /></template>,
       );
 
       await click('.es-arrow');
@@ -1747,7 +1743,7 @@ module('Integration | Component | x-select', function (hooks) {
 
       let index = GroupModel.findIndex((x) => x.parentId > 0);
 
-      await render(<template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
+      await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
 
       await click('.es-arrow');
 
@@ -1777,7 +1773,7 @@ module('Integration | Component | x-select', function (hooks) {
         })),
       ]);
 
-      await render(<template><XSelect @dropdown={{SelectDropdownGroup}} @model={{model}} /></template>);
+      await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{model}} /></template>);
       await click('.es-arrow');
 
       // Wrap around to the last option, in the last group
@@ -1803,7 +1799,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('filters options across groups', async function (assert) {
       assert.expect(13);
 
-      await render(<template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
+      await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
 
       // Match options from both groups: Banana, Orange, Eggplant
       await fillIn('input', 'an');
@@ -1842,7 +1838,7 @@ module('Integration | Component | x-select', function (hooks) {
       };
 
       await render(
-        <template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @onSelect={{onSelect}} /></template>,
+        <template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} @onSelect={{onSelect}} /></template>,
       );
 
       await fillIn('input', 'ban');
@@ -1858,7 +1854,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('hover highlights options within groups', async function (assert) {
       assert.expect(5);
 
-      await render(<template><XSelect @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
+      await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
       await click('.es-arrow');
 
       assert.dom('.es-options .es-option .es-highlight').doesNotExist();
@@ -1877,7 +1873,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('opens below the control, at the same width', async function (assert) {
       assert.expect(3);
 
-      await render(<template><XSelect @model={{FlatModel}} /></template>);
+      await render(<template><Select @model={{FlatModel}} /></template>);
       await click('.es-arrow');
 
       let control = find('.es-control').getBoundingClientRect();
@@ -1893,8 +1889,8 @@ module('Integration | Component | x-select', function (hooks) {
 
       await render(
         <template>
-          <XSelect @model={{FlatModel}} />
-          <XSelect @model={{FlatModel}} />
+          <Select @model={{FlatModel}} />
+          <Select @model={{FlatModel}} />
         </template>,
       );
 
@@ -1912,7 +1908,7 @@ module('Integration | Component | x-select', function (hooks) {
       await render(
         <template>
           <div style="height: 40px; overflow: hidden;">
-            <XSelect @model={{FlatModel}} />
+            <Select @model={{FlatModel}} />
           </div>
         </template>,
       );
@@ -1928,7 +1924,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('opens above the control when there is no room below', async function (assert) {
       assert.expect(1);
 
-      await render(<template><XSelect @model={{FlatModel}} style="bottom: 0; position: fixed;" /></template>);
+      await render(<template><Select @model={{FlatModel}} style="bottom: 0; position: fixed;" /></template>);
       await click('.es-arrow');
 
       let control = find('.es-control').getBoundingClientRect();
@@ -1940,7 +1936,7 @@ module('Integration | Component | x-select', function (hooks) {
     test('squares the corners where the dropdown above meets the control', async function (assert) {
       assert.expect(2);
 
-      await render(<template><XSelect @model={{FlatModel}} style="bottom: 0; position: fixed;" /></template>);
+      await render(<template><Select @model={{FlatModel}} style="bottom: 0; position: fixed;" /></template>);
       await click('.es-arrow');
 
       let options = getComputedStyle(find('.es-options'));

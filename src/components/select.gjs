@@ -6,7 +6,7 @@ import { guidFor } from '@ember/object/internals';
 import { tracked } from '@glimmer/tracking';
 import SelectDropdown from './select-dropdown.gjs';
 import { isBlank } from '../utils/blank.js';
-import '../css/x-select.css';
+import '../css/select.css';
 
 export default class SelectComponent extends Component {
   #handleDropdownKey = null;
@@ -330,13 +330,14 @@ export default class SelectComponent extends Component {
   }
 
   <template>
-    <div class="ember-select
-        {{unless this.canSearch "es-select"}}
-        {{if @disabled "es-disabled"}}
-        {{if this.isFocus "es-focus"}}
-        {{if this.isOpen "es-open"}}
-        {{if this.isMultiple "es-multiple"}}
-      "
+    <div
+      class="ember-select
+        {{unless this.canSearch 'es-select'}}
+        {{if @disabled 'es-disabled'}}
+        {{if this.isFocus 'es-focus'}}
+        {{if this.isOpen 'es-open'}}
+        {{if this.isMultiple 'es-multiple'}}
+        "
       ...attributes
     >
       <div class="es-control" {{on "click" this.focus}} {{on "mousedown" this.keepFocus}}>
@@ -367,7 +368,7 @@ export default class SelectComponent extends Component {
             onfocus={{this.focus}}
             oninput={{this.changeInput}}
             onkeydown={{this.keydown}}
-          >
+          />
         </div>
 
         {{#if this.canClear}}
