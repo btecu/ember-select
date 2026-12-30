@@ -85,12 +85,6 @@ export default class SelectDropdownComponent extends Component {
     this.selected = node;
   }
 
-  // Keep the focus in the input, which pressing an option would take away
-  @action
-  mouseDown(event) {
-    event.preventDefault();
-  }
-
   @action
   select(node) {
     this.args.onSelect(node.content, true);
@@ -144,7 +138,6 @@ export default class SelectDropdownComponent extends Component {
         @model={{option}}
         @isSelected={{this.isSelected option}}
         {{on "click" (fn this.select option)}}
-        {{on "mousedown" this.mouseDown}}
         {{on "mouseenter" (fn this.hover option)}}
       />
     {{/each}}
