@@ -117,12 +117,16 @@
   box-sizing: border-box;
   margin-top: -2px;
   max-height: 200px;
-  -webkit-overflow-scrolling: touch;
   overflow-x: auto;
   position: absolute;
   top: 100%;
   width: 100%;
   z-index: 10;
+}
+
+/* Do not display empty dropdown */
+.es-options:not(:has(> *)) {
+  display: none;
 }
 
 /*
@@ -181,11 +185,6 @@
       clamp(anchor(top) + 1px, anchor(--es-options top), anchor(bottom)) - 2px
     );
     z-index: 11;
-  }
-
-  /* Do not display empty dropdown */
-  .es-options:not(:has(> *)) {
-    display: none;
   }
 }
 
