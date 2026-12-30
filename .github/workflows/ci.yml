@@ -80,7 +80,7 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
       - name: Run Tests
-        run: pnpm test:ember --launch "Headless Firefox"
+        run: pnpm test --launch "Headless Firefox"
 
   floating:
     name: "Floating Dependencies"
@@ -123,8 +123,9 @@ jobs:
         with:
           cache: pnpm
           node-version-file: mise.toml
+      - name: Apply Scenario
+        run: pnpm dlx @embroider/try apply ${{ matrix.try-scenario }}
       - name: Install Dependencies
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --no-lockfile
       - name: Run Tests
-        run: ./node_modules/.bin/ember try:one ${{ matrix.try-scenario }} --skip-cleanup
-        working-directory: test-app
+        run: pnpm test
