@@ -25,7 +25,7 @@ export default class SelectComponent extends Component {
   get canClear() {
     let hasOptions = this.hasInput || this.hasValues || (this.hasValue && !this.args.required);
 
-    return !this.args.disabled && this.canSearch && hasOptions;
+    return this.canSearch && hasOptions;
   }
 
   get canOpen() {
