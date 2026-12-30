@@ -1,11 +1,17 @@
-packages:
-  - 'ember-select'
-  - 'test-app'
+# Docs: https://pnpm.io/settings
+# https://github.com/emberjs/rfcs/pull/907
+
+# we don't want addons to be bad citizens of the ecosystem
+autoInstallPeers: false
+
+# we want true isolation,
+# if a dependency is not declared, we want an error
+resolvePeersFromWorkspaceRoot: false
+
 # Remove once `pnpm audit` is clean without it - dev only transitive dependencies with CVEs
 overrides:
   'babel-plugin-module-resolver>glob': ^8.1.0
   'glob@>=9 <14.0.6': ^14.0.6
   'jsdom@<27': ^27.4.0
   'minimatch@>=7 <11.0.8': ^11.0.8
-  'package-json@<7': ^7.0.0
   'tmp@<0.2.6': ^0.2.7

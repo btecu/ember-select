@@ -1,6 +1,10 @@
 # compiled output
 dist/
+dist-tests/
 tmp/
+
+# npm/pnpm/yarn pack output
+*.tgz
 
 # dependencies
 node_modules/
@@ -8,5 +12,7 @@ node_modules/
 # misc
 .DS_Store
 .env*
+!.env.development
 .eslintcache
+.stylelintcache
 pnpm-debug.log

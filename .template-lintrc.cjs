@@ -1,19 +1,21 @@
-"use strict";
+'use strict';
 
 module.exports = {
-  extends: "recommended",
+  extends: 'recommended',
   rules: {
+    // By design: `@autofocus` is an option, and the focus is kept in the input on `mousedown`
+    'no-autofocus-attribute': false,
+    'no-pointer-down-event-binding': false,
+
     // Remove once fixed
-    "no-autofocus-attribute": false,
-    "no-invalid-interactive": false,
-    "no-pointer-down-event-binding": false,
+    'no-invalid-interactive': false,
   },
   overrides: [
     {
       // The tests position the component with inline styles
-      files: ["**/tests/**"],
+      files: ['**/tests/**'],
       rules: {
-        "no-inline-styles": false,
+        'no-inline-styles': false,
       },
     },
   ],

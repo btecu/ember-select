@@ -71,7 +71,7 @@ const config = [
     },
   },
   {
-    files: ['**/src/**/*', 'src/**/*'],
+    files: ['src/**/*'],
     plugins: {
       import: importPlugin,
     },
@@ -81,22 +81,10 @@ const config = [
     },
   },
   /**
-   * Node.js configuration files
-   */
-  {
-    files: ['./config/**/*.js', './test-app/config/**/*.js', '**/ember-cli-build.js', '**/testem.js'],
-    languageOptions: {
-      sourceType: 'script',
-      globals: {
-        ...globals.node,
-      },
-    },
-  },
-  /**
    * CJS node files
    */
   {
-    files: ['**/*.cjs', '.prettierrc.cjs', '.template-lintrc.cjs', 'addon-main.cjs'],
+    files: ['**/*.cjs'],
     plugins: {
       n,
     },

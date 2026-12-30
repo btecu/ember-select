@@ -1,0 +1,46 @@
+/* For the demo app only, it is not part of what the addon publishes */
+body {
+  color: #222;
+  font:
+    14px/1.4 system-ui,
+    sans-serif;
+  margin: 0;
+  padding: 24px 16px 240px;
+}
+
+.demo {
+  max-width: 440px;
+}
+
+.demo h1 {
+  font-size: 20px;
+  margin: 0 0 16px;
+}
+
+.demo section {
+  margin-bottom: 22px;
+}
+
+.demo h2 {
+  font-size: 13px;
+  margin: 0 0 2px;
+}
+
+.demo p {
+  color: #666;
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
+.demo button {
+  font: inherit;
+  margin-top: 6px;
+  padding: 3px 10px;
+}
+
+.demo .clip {
+  border: 1px dashed #c33;
+  height: 46px;
+  overflow: hidden;
+  padding: 4px;
+}
