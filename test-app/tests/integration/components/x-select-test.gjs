@@ -949,6 +949,36 @@ module('Integration | Component | x-select', function (hooks) {
       assert.closeTo(highlight.bottom, options.bottom, 2, 'Highlighted option ends where the dropdown does');
     });
 
+    test('Arrows keep the highlighted option in view while moving through the options', async function (assert) {
+      assert.expect(6);
+
+      const model = Array.from({ length: 30 }, (_, index) => `Option ${index}`);
+
+      await render(<template><XSelect @model={{model}} /></template>);
+      await click('.es-arrow');
+
+      for (let step = 0; step < 12; step++) {
+        await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+      }
+
+      let options = find('.es-options').getBoundingClientRect();
+      let highlight = find('.es-highlight').getBoundingClientRect();
+
+      assert.dom('.es-highlight').hasText('Option 11');
+      assert.true(highlight.top >= options.top, 'Highlighted option starts within the dropdown');
+      assert.closeTo(highlight.bottom, options.bottom, 2, 'Highlighted option ends where the dropdown does');
+
+      for (let step = 0; step < 11; step++) {
+        await triggerKeyEvent('input', 'keydown', 'ArrowUp');
+      }
+
+      highlight = find('.es-highlight').getBoundingClientRect();
+
+      assert.dom('.es-highlight').hasText('Option 0');
+      assert.true(highlight.top >= options.top, 'Highlighted option still starts within the dropdown');
+      assert.true(highlight.bottom <= options.bottom, 'Highlighted option still ends within the dropdown');
+    });
+
     test('Enter selects highlighted option', async function (assert) {
       assert.expect(2);
 
@@ -1733,6 +1763,41 @@ module('Integration | Component | x-select', function (hooks) {
       assert
         .dom('.es-options .es-groups:nth-child(2) .es-option:nth-child(2)')
         .hasClass('es-highlight', 'First option in second group is highlighted');
+    });
+
+    test('Arrows scroll the highlighted option into view across groups', async function (assert) {
+      assert.expect(6);
+
+      const model = ['Fruit', 'Vegetable', 'Grain'].flatMap((group, parent) => [
+        { value: parent, label: group },
+        ...Array.from({ length: 8 }, (_, index) => ({
+          value: `${parent}-${index}`,
+          label: `${group} ${index}`,
+          parentId: parent,
+        })),
+      ]);
+
+      await render(<template><XSelect @dropdown={{SelectDropdownGroup}} @model={{model}} /></template>);
+      await click('.es-arrow');
+
+      // Wrap around to the last option, in the last group
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
+
+      let options = find('.es-options').getBoundingClientRect();
+      let highlight = find('.es-highlight').getBoundingClientRect();
+
+      assert.dom('.es-highlight').hasText('Grain 7');
+      assert.true(highlight.top >= options.top, 'Highlighted option starts within the dropdown');
+      assert.closeTo(highlight.bottom, options.bottom, 2, 'Highlighted option ends where the dropdown does');
+
+      // And around again to the first option, in the first group
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+
+      highlight = find('.es-highlight').getBoundingClientRect();
+
+      assert.dom('.es-highlight').hasText('Fruit 0');
+      assert.true(highlight.top >= options.top, 'Highlighted option still starts within the dropdown');
+      assert.true(highlight.bottom <= options.bottom, 'Highlighted option still ends within the dropdown');
     });
 
     test('filters options across groups', async function (assert) {

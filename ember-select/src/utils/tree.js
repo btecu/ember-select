@@ -34,7 +34,7 @@ export function buildTree(model, { labelKey = 'name', valueKey = 'id' } = {}) {
     tree[id] = {
       id,
       name: get(option, labelKey),
-      parentId: get(option, 'parentId'),
+      parentId: option.parentId,
       content: option,
       children: [],
     };

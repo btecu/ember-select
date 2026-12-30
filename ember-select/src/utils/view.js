@@ -1,6 +1,7 @@
-export function bringInView(parent, child) {
+// Scrolls the `parent` as far as needed to show all of its `child` at `index`
+export function bringInView(parent, child, index = 0) {
   let menu = document.querySelector(parent);
-  let item = document.querySelector(child);
+  let item = menu?.querySelectorAll(child).item(index);
 
   // Ensure the elements still exist
   if (!menu || !item) {
