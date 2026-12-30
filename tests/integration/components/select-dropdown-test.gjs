@@ -600,11 +600,6 @@ module('Integration | Component | select-dropdown', function (hooks) {
           this.args.onSelect(event.target.textContent, true);
         }
 
-        @action
-        prevent(event) {
-          event.preventDefault();
-        }
-
         <template>
           <ul
             data-free-text="{{@freeText}}"
@@ -615,7 +610,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
             data-values={{@values.length}}
           >
             {{#each @model as |item|}}
-              <li {{on "click" this.pick}} {{on "mousedown" this.prevent}}>{{item}}</li>
+              <li {{on "click" this.pick}}>{{item}}</li>
             {{/each}}
           </ul>
         </template>
@@ -653,7 +648,6 @@ module('Integration | Component | select-dropdown', function (hooks) {
               class="es-option {{if (this.isSelected option) 'es-highlight'}}"
               data-hint={{option.content.hint}}
               {{on "click" (fn this.select option)}}
-              {{on "mousedown" this.mouseDown}}
               {{on "mouseenter" (fn this.hover option)}}
             >
               {{~option.name~}}

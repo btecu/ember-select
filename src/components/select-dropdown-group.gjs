@@ -38,7 +38,6 @@ export default class SelectDropdownGroupComponent extends SelectDropdownComponen
             @model={{option}}
             @isSelected={{this.isSelected option}}
             {{on "click" (fn this.select option)}}
-            {{on "mousedown" this.mouseDown}}
             {{on "mouseenter" (fn this.hover option)}}
           />
         {{/each}}
