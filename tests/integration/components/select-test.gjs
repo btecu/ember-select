@@ -1607,6 +1607,26 @@ module('Integration | Component | select', function (hooks) {
       assert.dom('.es-selections > span').exists({ count: 2 });
     });
 
+    test('only marks the options as removable when it is not disabled', async function (assert) {
+      assert.expect(4);
+
+      const state = trackedObject({ disabled: false });
+      const values = ['Azul'];
+
+      await render(
+        <template><Select @disabled={{state.disabled}} @model={{FlatModel}} @values={{values}} /></template>,
+      );
+
+      assert.dom('.es-selections > span').hasText('Azul ×');
+      assert.dom('.es-selections > span').hasStyle({ pointerEvents: 'auto' });
+
+      state.disabled = true;
+      await rerender();
+
+      assert.dom('.es-selections > span').hasText('Azul');
+      assert.dom('.es-selections > span').hasStyle({ pointerEvents: 'none' }, 'It does not react to the mouse');
+    });
+
     test('Enter submits the form only when there is nothing to select or create', async function (assert) {
       assert.expect(4);
 

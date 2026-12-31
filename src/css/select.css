@@ -81,6 +81,11 @@
   border-color: #adadad;
 }
 
+/* Nothing to remove when disabled */
+.es-disabled .es-selections > span {
+  pointer-events: none;
+}
+
 .es-focus .es-input > input {
   cursor: text;
 }

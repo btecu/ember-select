@@ -51,7 +51,7 @@ It still does when there is nothing to select or create.
 input, so `onBlur` is no longer fired.
 
 **`disabled`:** the `<input>` is disabled as well. It cannot be focused, its selections
-cannot be removed, and clicking it no longer fires `onBlur`.
+cannot be removed and no longer show the `×`, and clicking it no longer fires `onBlur`.
 
 **`required`:** with a value, the clear button only shows while typing. It clears what was
 typed and keeps the value, without firing `onClear`.
