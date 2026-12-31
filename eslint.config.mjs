@@ -14,9 +14,11 @@
  */
 import babelParser from '@babel/eslint-parser';
 import js from '@eslint/js';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
+import emberTemplateLintMigration from 'eslint-plugin-ember/configs/template-lint-migration';
 import ember from 'eslint-plugin-ember/recommended';
-import importPlugin from 'eslint-plugin-import';
+import { importX } from 'eslint-plugin-import-x';
 import n from 'eslint-plugin-n';
 import globals from 'globals';
 
@@ -25,17 +27,29 @@ const esmParserOptions = {
   ecmaVersion: 'latest',
 };
 
-const config = [
+export default defineConfig([
+  globalIgnores(['dist/', 'dist-*/', 'declarations/', 'coverage/', '!**/.*']),
   js.configs.recommended,
   prettier,
   ember.configs.base,
   ember.configs.gjs,
-  /**
-   * Ignores must be in their own object
-   * https://eslint.org/docs/latest/use/configure/ignore
-   */
+  ...emberTemplateLintMigration,
   {
-    ignores: ['**/dist/**', 'dist-*/', 'declarations/', 'node_modules/', 'coverage/', '!**/.*'],
+    rules: {
+      // By design: `@autofocus` is an option, and the focus is kept in the input on `mousedown`
+      'ember/template-no-autofocus-attribute': 'off',
+      'ember/template-no-pointer-down-event-binding': 'off',
+
+      // Remove once fixed
+      'ember/template-no-invalid-interactive': 'off',
+    },
+  },
+  {
+    // The tests position the component with inline styles
+    files: ['tests/**/*'],
+    rules: {
+      'ember/template-no-inline-styles': 'off',
+    },
   },
   /**
    * https://eslint.org/docs/latest/use/configure/configuration-files#configuring-linter-options
@@ -49,16 +63,6 @@ const config = [
     files: ['**/*.js'],
     languageOptions: {
       parser: babelParser,
-      parserOptions: {
-        requireConfigFile: false,
-        babelOptions: {
-          configFile: false,
-          babelrc: false,
-          parserOpts: {
-            plugins: ['classProperties', 'decorators-legacy'],
-          },
-        },
-      },
     },
   },
   {
@@ -73,11 +77,11 @@ const config = [
   {
     files: ['src/**/*'],
     plugins: {
-      import: importPlugin,
+      'import-x': importX,
     },
     rules: {
       // require relative imports use full extensions
-      'import/extensions': ['error', 'always', { ignorePackages: true }],
+      'import-x/extensions': ['error', 'always', { ignorePackages: true }],
     },
   },
   /**
@@ -115,6 +119,4 @@ const config = [
       },
     },
   },
-];
-
-export default config;
+]);
