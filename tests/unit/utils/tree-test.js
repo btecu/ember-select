@@ -95,9 +95,11 @@ module('Unit | Utility | tree', function () {
 
       let tree = buildTree(model, {});
 
-      assert.deepEqual(tree.map((x) => x?.id), [1, 2]);
+      let ids = tree.map((x) => x?.id);
+      let names = tree.map((x) => x?.name);
 
-      assert.deepEqual(tree.map((x) => x?.name), ['One', 'Two']);
+      assert.deepEqual(ids, [1, 2]);
+      assert.deepEqual(names, ['One', 'Two']);
     });
 
     test('it supports nested paths for `labelKey` and `valueKey`', function (assert) {
