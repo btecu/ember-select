@@ -24,6 +24,14 @@
 The tests run against the source, so the addon does not have to be built first.
 Other Ember versions are tested in CI, from the scenarios in `.try.mjs`.
 
+## Running visual tests
+
+- `pnpm exec playwright install` – Downloads the browsers, once
+- `pnpm test:visual` – Takes the demo application through its states in Chromium, Firefox and WebKit
+
+The screenshots end up in `test-results`.
+In CI they are sent to [Argos](https://argos-ci.com), which shows what changed in a pull request, once the repository has an `ARGOS_TOKEN` secret.
+
 ## Running the demo application
 
 - `pnpm start`
