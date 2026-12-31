@@ -31,7 +31,7 @@ export default class SelectDropdownGroupComponent extends SelectDropdownComponen
 
   <template>
     {{#each this.groups key="id" as |group|}}
-      <span class="es-groups">
+      <span data-test-group>
         <div class="es-group">{{group.name}}</div>
         {{#each group.options as |option|}}
           <SelectDropdownOption

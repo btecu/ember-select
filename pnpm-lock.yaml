@@ -298,6 +298,9 @@ importers:
       stylelint-config-standard:
         specifier: ^41.1.0
         version: 41.1.0(stylelint@18.3.0)
+      stylelint-order:
+        specifier: ^9.0.0
+        version: 9.0.0(stylelint@18.3.0)
       stylelint-prettier:
         specifier: ^5.1.0
         version: 5.1.0(prettier@3.10.3)(stylelint@18.3.0)
@@ -4029,6 +4032,11 @@ packages:
     resolution: {integrity: sha512-GwxlMgTTXwIom+ebC7an3k6RaJDwklRQQnfiXsLPGicu8FYV/k/+1/9YY2OU2+r938H2t4X0TDxoif+HP2rjzQ==}
     engines: {node: '>=4'}
 
+  postcss-sorting@11.0.0:
+    resolution: {integrity: sha512-7+2QRoi+2f1h/KP0ZTHQZiwKG5DDQo504XbnY5YB9nmLdTfQ1DKCIB86Zhm3WHGAT13Q+iYBByz9Lj4eedE5cg==}
+    peerDependencies:
+      postcss: ^8.4.20
+
   postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
 
@@ -4499,6 +4507,12 @@ packages:
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       stylelint: ^18.0.0
+
+  stylelint-order@9.0.0:
+    resolution: {integrity: sha512-zcDFbwWU6yDpjkhsiZiv3T27nLYqleYZJS/pSe0pdwp3lHLeR8eXFjRUHyr0D/iEVkZ4yFSGoAS3nesPeggzTg==}
+    engines: {node: '>=20.19.0'}
+    peerDependencies:
+      stylelint: ^16.18.0 || ^17.0.0 || ^18.0.0
 
   stylelint-prettier@5.1.0:
     resolution: {integrity: sha512-YYu3C6AlovZkSUsgyANyxmrzKF6BlK85voexN+iLlh1i1Lgl0IeGhwqFiPHPX8cMSkX0AC2/oHi06j/5iXSWgA==}
@@ -9424,6 +9438,10 @@ snapshots:
     dependencies:
       util-deprecate: 1.0.2
 
+  postcss-sorting@11.0.0(postcss@8.5.35):
+    dependencies:
+      postcss: 8.5.35
+
   postcss-value-parser@4.2.0: {}
 
   postcss@8.5.35:
@@ -9997,6 +10015,12 @@ snapshots:
     dependencies:
       stylelint: 18.3.0
       stylelint-config-recommended: 19.1.0(stylelint@18.3.0)
+
+  stylelint-order@9.0.0(stylelint@18.3.0):
+    dependencies:
+      postcss: 8.5.35
+      postcss-sorting: 11.0.0(postcss@8.5.35)
+      stylelint: 18.3.0
 
   stylelint-prettier@5.1.0(prettier@3.10.3)(stylelint@18.3.0):
     dependencies:

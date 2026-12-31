@@ -2,16 +2,16 @@
   position: relative;
 }
 
+/* Control */
 .es-control {
   background-color: #fff;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+  border: 1px solid #dee2e6;
+  border-radius: 6px;
   box-sizing: border-box;
-  color: #333;
+  color: #212529;
   cursor: text;
   display: table;
-  height: 36px;
-  outline: none;
+  line-height: 1.5;
   overflow: hidden;
   padding: 6px 12px;
   position: relative;
@@ -24,55 +24,56 @@
   box-shadow: 0 1px 0 rgb(0 0 0 / 6%);
 }
 
-.es-input > input {
-  border: 0 none;
-  font-family: inherit;
-  font-size: inherit;
-  outline: none;
-  width: 100%;
-}
-
-.es-select,
-.es-select input {
-  cursor: pointer;
-}
-
 .es-multiple .es-control {
-  padding: 4px 12px;
-}
-
-.es-multiple .es-input > input {
-  width: auto;
+  padding: 5px 12px;
 }
 
 .es-open > .es-control {
-  background: #fff;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
-  border-color: #b3b3b3 #ccc #d9d9d9;
+  border-color: #ced4da #dee2e6 #e9ecef;
 }
 
-/* Disabled (readonly) */
-.es-disabled .es-control,
-.es-disabled .es-control input {
-  background-color: #f5f5f5;
-  color: #555;
-  cursor: not-allowed;
+/* Input */
+.es-input > input {
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  outline: none;
+  padding: 0;
+  width: 100%;
 }
 
-.es-focus:not(.es-open) > .es-control {
-  border-color: #0099e6;
-  box-shadow:
-    inset 0 1px 2px rgb(0 0 0 / 10%),
-    0 0 5px -1px rgb(0 136 204 / 50%);
+.es-input > input::placeholder {
+  color: rgb(33 37 41 / 75%);
+  opacity: 1;
+}
+
+/* The input shares the line with the selections, and takes what is left of it */
+.es-multiple .es-input {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: calc(1.5em + 2px);
+}
+
+.es-multiple .es-input > input {
+  flex: 1 0 60px;
+  min-width: 0;
+}
+
+/* Selections */
+.es-selections {
+  display: contents;
 }
 
 .es-selections > span {
   border: 1px solid #ccc;
   border-radius: 4px;
   cursor: pointer;
-  display: inline-block;
-  margin: 2px 0;
   padding: 0 6px;
 }
 
@@ -81,24 +82,18 @@
   border-color: #adadad;
 }
 
-/* Nothing to remove when disabled */
-.es-disabled .es-selections > span {
-  pointer-events: none;
-}
-
-.es-focus .es-input > input {
-  cursor: text;
-}
-
-/* Clear */
+/* Clear and arrow */
+.es-arrow-zone,
 .es-clear-zone {
-  color: #999;
   cursor: pointer;
   display: table-cell;
-  position: relative;
   text-align: center;
   vertical-align: middle;
   width: 20px;
+}
+
+.es-clear-zone {
+  color: #999;
 }
 
 .es-clear-zone:hover {
@@ -106,23 +101,62 @@
 }
 
 .es-clear {
-  display: inline-block;
   font-size: 16px;
   line-height: 1;
 }
 
-/* Options */
+.es-arrow {
+  border-color: #999 transparent transparent;
+  border-style: solid;
+  border-width: 5px 5px 2.5px;
+  display: inline-block;
+  height: 0;
+  width: 0;
+}
+
+.es-open .es-arrow,
+.es-arrow-zone:hover > .es-arrow {
+  border-top-color: #666;
+}
+
+/* Not searchable */
+.es-select .es-control,
+.es-select .es-input > input {
+  cursor: pointer;
+}
+
+/* Disabled */
+.es-disabled .es-control,
+.es-disabled .es-control input {
+  background-color: #e9ecef;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Nothing to remove when disabled */
+.es-disabled .es-selections > span {
+  pointer-events: none;
+}
+
+/* Focused */
+.es-focus:not(.es-open) > .es-control {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 4px rgb(13 110 253 / 25%);
+}
+
+/* Dropdown */
 .es-options {
   background-color: #fff;
-  border: 1px solid #ccc;
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
-  border-top-color: #e6e6e6;
+  border: 1px solid #dee2e6;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  border-top-color: #e9ecef;
   box-shadow: 0 1px 0 rgb(0 0 0 / 6%);
   box-sizing: border-box;
+  color: #212529;
   margin-top: -2px;
   max-height: 200px;
-  overflow-x: auto;
+  overflow-y: auto;
   position: absolute;
   top: 100%;
   width: 100%;
@@ -132,6 +166,21 @@
 /* Do not display empty dropdown */
 .es-options:not(:has(> *)) {
   display: none;
+}
+
+.es-option {
+  cursor: pointer;
+  display: block;
+  padding: 4px 24px;
+}
+
+.es-options .es-highlight {
+  background-color: #f2f9fc;
+}
+
+.es-group {
+  font-weight: bold;
+  padding: 16px 0 0 8px;
 }
 
 /*
@@ -151,8 +200,8 @@
 
   .es-options {
     anchor-name: --es-options;
-    border-color: #ccc;
-    border-radius: 4px;
+    border-color: #dee2e6;
+    border-radius: 6px;
     box-shadow: none;
     left: anchor(left);
     position: fixed;
@@ -170,72 +219,28 @@
    * It goes by `es-open` as well, as Firefox still matches `:has()` once the dropdown is removed.
    */
   .es-open > .es-control {
-    border-color: #b3b3b3 #ccc;
-    border-radius: 4px;
+    border-color: #ced4da #dee2e6;
+    border-radius: 6px;
   }
 
   .es-open:has(.es-options > *)::after {
     background:
-      linear-gradient(#e6e6e6, #e6e6e6) 0 2px / 100% 1px no-repeat,
+      linear-gradient(#e9ecef, #e9ecef) 0 4px / 100% 1px no-repeat,
+      linear-gradient(#fff, #fff) 0 2px / 3px 5px no-repeat,
+      linear-gradient(#fff, #fff) 100% 2px / 3px 5px no-repeat,
       linear-gradient(#fff, #fff) 0 0 / 1px 100% no-repeat,
       linear-gradient(#fff, #fff) 100% 0 / 1px 100% no-repeat;
-    border-inline: 1px solid #ccc;
+    border-inline: 1px solid #dee2e6;
     content: "";
-    height: 5px;
+    height: 9px;
     left: anchor(left);
     pointer-events: none;
     position: fixed;
     position-anchor: --es-control;
     right: anchor(right);
     top: calc(
-      clamp(anchor(top) + 1px, anchor(--es-options top), anchor(bottom)) - 2px
+      clamp(anchor(top) + 1px, anchor(--es-options top), anchor(bottom)) - 4px
     );
     z-index: 11;
   }
-}
-
-.es-option {
-  cursor: pointer;
-  display: block;
-  padding: 0.25rem 1.5rem;
-}
-
-.es-option:last-child {
-  border-bottom-left-radius: 4px;
-  border-bottom-right-radius: 4px;
-}
-
-.es-options .es-highlight {
-  background-color: #f2f9fc;
-  color: #333;
-}
-
-/* Dropdown */
-.es-arrow-zone {
-  cursor: pointer;
-  display: table-cell;
-  position: relative;
-  text-align: center;
-  vertical-align: middle;
-  width: 20px;
-}
-
-.es-arrow {
-  border-color: #999 transparent transparent;
-  border-style: solid;
-  border-width: 5px 5px 2.5px;
-  display: inline-block;
-  height: 0;
-  width: 0;
-}
-
-.es-open .es-arrow,
-.es-arrow-zone:hover > .es-arrow {
-  border-top-color: #666;
-}
-
-/* Groups */
-.es-group {
-  font-weight: bold;
-  padding: 1rem 0 0 0.5rem;
 }
