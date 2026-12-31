@@ -29,6 +29,19 @@ const food = [
   { value: 113, label: 'Onion', parentId: 1 },
 ];
 
+// `?only=Single` shows that example alone
+const only = new URLSearchParams(window.location.search).get('only');
+const shows = (title) => !only || only === title;
+
+const Example = <template>
+  {{#if (shows @title)}}
+    <section>
+      <h2>{{@title}}</h2>
+      {{yield}}
+    </section>
+  {{/if}}
+</template>;
+
 export default class Application extends Component {
   @tracked color = 'Azul';
   @tracked car = 1;
@@ -61,63 +74,56 @@ export default class Application extends Component {
 
   <template>
     <main class="demo">
-      <h1>ember-select</h1>
+      {{#unless only}}
+        <h1>ember-select</h1>
+      {{/unless}}
 
-      <section>
-        <h2>Single</h2>
+      <Example @title="Single">
         <p>Selected: {{this.color}}</p>
         <Select @model={{colors}} @value={{this.color}} @onSelect={{this.setColor}} />
-      </section>
+      </Example>
 
-      <section>
-        <h2>Objects</h2>
+      <Example @title="Objects">
         <p>Selected value: {{this.car}}</p>
         <Select @model={{cars}} @value={{this.car}} @onSelect={{this.setCar}} />
-      </section>
+      </Example>
 
-      <section>
-        <h2>Multiple</h2>
+      <Example @title="Multiple">
         <p>Stays open while picking.</p>
         <Select @model={{colors}} @values={{this.picked}} @onSelect={{this.add}} @onRemove={{this.remove}} />
-      </section>
+      </Example>
 
-      <section>
-        <h2>Groups</h2>
+      <Example @title="Groups">
         <p>Selected value: {{this.dish}}</p>
         <Select @model={{food}} @value={{this.dish}} @dropdown={{SelectDropdownGroup}} @onSelect={{this.setDish}} />
-      </section>
+      </Example>
 
-      <section>
-        <h2>Free text</h2>
+      <Example @title="Free text">
         <p>Value: {{this.tag}}</p>
         <Select @model={{colors}} @value={{this.tag}} @freeText={{true}} @onSelect={{this.setTag}} />
-      </section>
+      </Example>
 
-      <section>
-        <h2>Required</h2>
+      <Example @title="Required">
         <p>Selected: {{this.must}}</p>
         <Select @model={{colors}} @value={{this.must}} @required={{true}} @onSelect={{this.setMust}} />
-      </section>
+      </Example>
 
-      <section>
-        <h2>Not searchable</h2>
+      <Example @title="Not searchable">
         <p>Selected: {{this.plain}}</p>
         <Select @model={{colors}} @value={{this.plain}} @canSearch={{false}} @onSelect={{this.setPlain}} />
-      </section>
+      </Example>
 
-      <section>
-        <h2>Disabled</h2>
+      <Example @title="Disabled">
         <Select @model={{colors}} @values={{this.picked}} @disabled={{this.disabled}} @onRemove={{this.remove}} />
         <button type="button" {{on "click" this.toggle}}>{{if this.disabled "Enable" "Disable"}}</button>
-      </section>
+      </Example>
 
-      <section>
-        <h2>Inside a parent that clips</h2>
+      <Example @title="Inside a parent that clips">
         <p>The dropdown shows past the dashed box.</p>
         <div class="clip">
           <Select @model={{colors}} @value={{this.clipped}} @onSelect={{this.setClipped}} />
         </div>
-      </section>
+      </Example>
     </main>
   </template>
 }
