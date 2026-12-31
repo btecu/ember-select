@@ -208,12 +208,49 @@ module('Integration | Component | select', function (hooks) {
     assert.dom('input').hasValue(cupraRecord.name, 'Input value updates after selection with custom labelKey');
   });
 
+  test('it shows the label of a value given as an option', async function (assert) {
+    assert.expect(1);
+
+    const value = ObjectModel.at(3);
+
+    await render(<template><Select @model={{ObjectModel}} @value={{value}} /></template>);
+
+    assert.dom('input').hasValue('Fiat');
+  });
+
+  test('it shows the label of a value found through `valueKey`', async function (assert) {
+    assert.expect(1);
+
+    await render(
+      <template><Select @labelKey="name" @model={{CustomObjectModel}} @value="B" @valueKey="id" /></template>,
+    );
+
+    assert.dom('input').hasValue('BMW');
+  });
+
+  test('it shows the label of a value of 0', async function (assert) {
+    assert.expect(2);
+
+    await render(<template><Select @model={{ObjectModel}} @value={{0}} /></template>);
+
+    assert.dom('input').hasValue('Alfa Romeo');
+    assert.dom('.es-clear-zone').exists('It counts as a value, which can be cleared');
+  });
+
   test('it displays placeholder', async function (assert) {
     assert.expect(1);
 
     await render(<template><Select @placeholder="Select a Car" /></template>);
 
     assert.dom('input').hasAttribute('placeholder', 'Select a Car');
+  });
+
+  test('it displays a default placeholder', async function (assert) {
+    assert.expect(1);
+
+    await render(<template><Select /></template>);
+
+    assert.dom('input').hasAttribute('placeholder', 'Type...');
   });
 
   test('it passes the id to the input element', async function (assert) {
@@ -263,6 +300,49 @@ module('Integration | Component | select', function (hooks) {
 
     assert.dom('.es-options').doesNotExist();
     assert.dom('.es-arrow').doesNotExist();
+  });
+
+  test('it works again once it is no longer disabled', async function (assert) {
+    assert.expect(3);
+
+    const state = trackedObject({ disabled: true });
+
+    await render(<template><Select @disabled={{state.disabled}} @model={{FlatModel}} /></template>);
+
+    state.disabled = false;
+    await rerender();
+
+    assert.dom('input').isNotDisabled();
+    assert.dom('.ember-select').doesNotHaveClass('es-disabled');
+
+    await click('.es-arrow');
+    await click('.es-options .es-option:first-child');
+
+    assert.dom('input').hasValue('Amarillo');
+  });
+
+  test('it can be disabled in `onSelect`', async function (assert) {
+    assert.expect(4);
+
+    const state = trackedObject({ disabled: false, value: null });
+    const onSelect = (value) => {
+      state.disabled = true;
+      state.value = value;
+    };
+
+    await render(
+      <template>
+        <Select @disabled={{state.disabled}} @model={{FlatModel}} @value={{state.value}} @onSelect={{onSelect}} />
+      </template>,
+    );
+
+    await fillIn('input', 'az');
+    await triggerKeyEvent('input', 'keydown', 'Enter');
+
+    assert.dom('input').isDisabled();
+    assert.dom('input').hasValue('Azul');
+    assert.dom('.es-options').doesNotExist();
+    assert.dom('.ember-select').doesNotHaveClass('es-focus');
   });
 
   test('it reflects external value changes', async function (assert) {
@@ -479,6 +559,50 @@ module('Integration | Component | select', function (hooks) {
     assert.dom('.es-options').exists('Dropdown opens again');
   });
 
+  test('it marks the element while it is focused and while it is open', async function (assert) {
+    assert.expect(6);
+
+    await render(<template><Select @model={{FlatModel}} /></template>);
+
+    assert.dom('.ember-select').doesNotHaveClass(/es-(focus|open)/);
+
+    await focus('input');
+
+    assert.dom('.ember-select').hasClass('es-focus');
+    assert.dom('.ember-select').doesNotHaveClass('es-open');
+
+    await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+
+    assert.dom('.ember-select').hasClass('es-open');
+
+    await blur('input');
+
+    assert.dom('.ember-select').doesNotHaveClass('es-focus');
+    assert.dom('.ember-select').doesNotHaveClass('es-open');
+  });
+
+  test('it marks the element when it is multiple, disabled or cannot be searched', async function (assert) {
+    assert.expect(4);
+
+    const values = [];
+
+    await render(<template><Select @model={{FlatModel}} /></template>);
+
+    assert.dom('.ember-select').doesNotHaveClass(/es-(multiple|disabled|select)/);
+
+    await render(<template><Select @model={{FlatModel}} @values={{values}} /></template>);
+
+    assert.dom('.ember-select').hasClass('es-multiple');
+
+    await render(<template><Select @disabled={{true}} @model={{FlatModel}} /></template>);
+
+    assert.dom('.ember-select').hasClass('es-disabled');
+
+    await render(<template><Select @canSearch={{false}} @model={{FlatModel}} /></template>);
+
+    assert.dom('.ember-select').hasClass('es-select');
+  });
+
   test('it behaves like a native select when canSearch=false', async function (assert) {
     assert.expect(5);
 
@@ -505,6 +629,34 @@ module('Integration | Component | select', function (hooks) {
 
     await triggerKeyEvent('input', 'keydown', 'Escape');
     assert.dom('.es-options').doesNotExist('Escape still closes it');
+  });
+
+  test('it selects an option with the mouse or the keyboard when canSearch=false', async function (assert) {
+    assert.expect(4);
+
+    const state = trackedObject({ value: 'Azul' });
+    const onSelect = (value) => {
+      state.value = value;
+    };
+
+    await render(
+      <template>
+        <Select @canSearch={{false}} @model={{FlatModel}} @value={{state.value}} @onSelect={{onSelect}} />
+      </template>,
+    );
+
+    await click('.es-control');
+    await click('.es-options .es-option:nth-child(3)');
+
+    assert.dom('input').hasValue('Blanco');
+    assert.dom('.es-options').doesNotExist('Dropdown closes after the selection');
+
+    await focus('input');
+    await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+    await triggerKeyEvent('input', 'keydown', 'Enter');
+
+    assert.dom('input').hasValue('Amarillo');
+    assert.dom('.es-clear-zone').doesNotExist('The value cannot be cleared');
   });
 
   test('it calls `onChange` when input value changes', async function (assert) {
@@ -544,6 +696,28 @@ module('Integration | Component | select', function (hooks) {
 
     await focus('input');
     await blur('input');
+  });
+
+  test('it clears the value when leaving the input after typing without selecting', async function (assert) {
+    assert.expect(4);
+
+    const state = trackedObject({ value: 'Azul' });
+    const onSelect = (value, option, isSelected) => {
+      assert.step(`onSelect: "${value}", ${isSelected}`);
+      state.value = value;
+    };
+
+    await render(<template><Select @model={{FlatModel}} @value={{state.value}} @onSelect={{onSelect}} /></template>);
+
+    await fillIn('input', 'ro');
+
+    assert.dom('.es-options .es-option').hasClass('es-highlight', 'First match is highlighted');
+
+    await blur('input');
+
+    assert.dom('input').hasValue('', 'What was typed is not kept');
+    assert.dom('.es-options').doesNotExist();
+    assert.verifySteps(['onSelect: "", false'], 'The highlighted match is not selected');
   });
 
   test('it filters options based on search input', async function (assert) {
@@ -679,6 +853,32 @@ module('Integration | Component | select', function (hooks) {
 
     assert.dom('input').hasValue('');
     assert.verifySteps(['onSelect: ""', 'onClear'], 'Each action is called once');
+  });
+
+  test('it clears the value when clicking on the clear button', async function (assert) {
+    assert.expect(5);
+
+    const state = trackedObject({ value: 'Azul' });
+    const onClear = () => assert.step('onClear');
+    const onSelect = (value) => {
+      assert.step(`onSelect: "${value}"`);
+      state.value = value;
+    };
+
+    await render(
+      <template>
+        <Select @model={{FlatModel}} @value={{state.value}} @onClear={{onClear}} @onSelect={{onSelect}} />
+      </template>,
+    );
+
+    assert.dom('.es-clear-zone').exists('A value can be cleared without typing');
+
+    await click('.es-clear-zone');
+
+    assert.dom('input').hasValue('');
+    assert.dom('input').isFocused();
+    assert.dom('.es-clear-zone').doesNotExist();
+    assert.verifySteps(['onSelect: ""', 'onClear']);
   });
 
   module('async model', function () {
@@ -1054,6 +1254,53 @@ module('Integration | Component | select', function (hooks) {
 
       assert.dom('input').hasValue('', 'Highlighted option is not selected');
     });
+
+    test('Escape clears the value after typing over it', async function (assert) {
+      assert.expect(3);
+
+      const state = trackedObject({ value: 'Azul' });
+      const onClear = () => assert.step('onClear');
+      const onSelect = (value) => {
+        assert.step(`onSelect: "${value}"`);
+        state.value = value;
+      };
+
+      await render(
+        <template>
+          <Select @model={{FlatModel}} @value={{state.value}} @onClear={{onClear}} @onSelect={{onSelect}} />
+        </template>,
+      );
+
+      await fillIn('input', 'ro');
+      await triggerKeyEvent('input', 'keydown', 'Escape');
+
+      assert.dom('input').hasValue('');
+      assert.dom('.es-options').doesNotExist();
+      assert.verifySteps(['onSelect: ""', 'onClear']);
+    });
+
+    test('Arrows open the dropdown without scrolling the page', async function (assert) {
+      assert.expect(2);
+
+      const onKeydown = ({ defaultPrevented, key }) => assert.step(`${key}: ${defaultPrevented}`);
+
+      await render(
+        <template>
+          <div {{on "keydown" onKeydown}}>
+            <Select @model={{FlatModel}} />
+          </div>
+        </template>,
+      );
+
+      await focus('input');
+      await triggerKeyEvent('input', 'keydown', 'ArrowUp');
+
+      assert.dom('.es-options').exists('ArrowUp opens the dropdown');
+
+      await triggerKeyEvent('input', 'keydown', 'ArrowDown');
+
+      assert.verifySteps(['ArrowUp: true', 'ArrowDown: true'], 'Opening and moving both keep the page in place');
+    });
   });
 
   module('multiple', function () {
@@ -1234,6 +1481,112 @@ module('Integration | Component | select', function (hooks) {
 
       assert.dom('.es-selections > span').exists({ count: 2 }, 'Both options remain after backspace');
       assert.deepEqual(state.values, ['Azul', 'Verde'], 'Values array unchanged after backspace');
+    });
+
+    test('Backspace does nothing when there is nothing to remove', async function (assert) {
+      assert.expect(1);
+
+      const values = [];
+      const onRemove = () => assert.step('onRemove');
+
+      await render(<template><Select @model={{FlatModel}} @values={{values}} @onRemove={{onRemove}} /></template>);
+
+      await triggerKeyEvent('input', 'keydown', 'Backspace');
+
+      assert.verifySteps([], 'onRemove is not called');
+    });
+
+    test('removes object options and calls `onRemove` with them', async function (assert) {
+      assert.expect(3);
+
+      let removed = [];
+
+      const state = trackedObject({ values: [ObjectModel.at(5), ObjectModel.at(6), ObjectModel.at(7)] });
+      const onRemove = (option) => {
+        removed.push(option);
+        state.values = state.values.filter((x) => x !== option);
+      };
+
+      await render(
+        <template><Select @model={{ObjectModel}} @values={{state.values}} @onRemove={{onRemove}} /></template>,
+      );
+
+      await click('.es-selections > span');
+      await triggerKeyEvent('input', 'keydown', 'Backspace');
+
+      assert.deepEqual(removed, [ObjectModel.at(5), ObjectModel.at(7)], 'The first by click, the last by Backspace');
+      assert.dom('.es-selections > span').exists({ count: 1 });
+      assert.dom('.es-selections [data-test-label]').hasText('Seat');
+    });
+
+    test('drops what was typed when leaving the input', async function (assert) {
+      assert.expect(4);
+
+      const values = ['Azul'];
+      const onSelect = () => assert.step('onSelect');
+
+      await render(<template><Select @model={{FlatModel}} @values={{values}} @onSelect={{onSelect}} /></template>);
+
+      await fillIn('input', 'ro');
+      await blur('input');
+
+      assert.dom('input').hasValue('');
+      assert.dom('.es-options').doesNotExist();
+      assert.dom('.es-selections > span').exists({ count: 1 }, 'Selections are kept');
+      assert.verifySteps([], 'onSelect is not called');
+    });
+
+    test('hides the placeholder while there are selections', async function (assert) {
+      assert.expect(2);
+
+      const state = trackedObject({ values: ['Azul'] });
+      const onRemove = () => (state.values = []);
+
+      await render(
+        <template>
+          <Select @model={{FlatModel}} @placeholder="Colors" @values={{state.values}} @onRemove={{onRemove}} />
+        </template>,
+      );
+
+      assert.dom('input').hasAttribute('placeholder', '');
+
+      await click('.es-selections > span');
+
+      assert.dom('input').hasAttribute('placeholder', 'Colors');
+    });
+
+    test('selects and removes options when canSearch=false', async function (assert) {
+      assert.expect(3);
+
+      const state = trackedObject({ values: ['Azul'] });
+      const onRemove = (option) => {
+        state.values = state.values.filter((x) => x !== option);
+      };
+      const onSelect = (value) => {
+        state.values = [...state.values, value];
+      };
+
+      await render(
+        <template>
+          <Select
+            @canSearch={{false}}
+            @model={{FlatModel}}
+            @values={{state.values}}
+            @onRemove={{onRemove}}
+            @onSelect={{onSelect}}
+          />
+        </template>,
+      );
+
+      await click('.es-control');
+      await click('.es-options .es-option:first-child');
+
+      assert.deepEqual(state.values, ['Azul', 'Amarillo']);
+      assert.dom('.es-options').exists('Dropdown stays open for further selections');
+
+      await click('.es-selections > span');
+
+      assert.deepEqual(state.values, ['Amarillo']);
     });
 
     test('keeps the options when disabled=true', async function (assert) {
@@ -1494,6 +1847,25 @@ module('Integration | Component | select', function (hooks) {
 
       assert.dom('input').hasValue('Azul', 'Input reverts to original value on blur');
       assert.strictEqual(state.value, 'Azul', 'Value remains unchanged');
+    });
+
+    test('Escape restores the value after typing over it', async function (assert) {
+      assert.expect(2);
+
+      const onClear = () => assert.step('onClear');
+      const onSelect = (value) => assert.step(`onSelect: "${value}"`);
+
+      await render(
+        <template>
+          <Select @model={{FlatModel}} @required={{true}} @value="Azul" @onClear={{onClear}} @onSelect={{onSelect}} />
+        </template>,
+      );
+
+      await fillIn('input', 'ro');
+      await triggerKeyEvent('input', 'keydown', 'Escape');
+
+      assert.dom('input').hasValue('Azul');
+      assert.verifySteps([], 'Nothing is cleared, nor selected');
     });
 
     test('keeps valid selection on blur', async function (assert) {
