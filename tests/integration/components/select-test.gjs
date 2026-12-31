@@ -2089,15 +2089,15 @@ module('Integration | Component | select', function (hooks) {
       await render(<template><Select @dropdown={{SelectDropdownGroup}} @model={{GroupModel}} /></template>);
       await click('.es-arrow');
 
-      assert.dom('.es-options .es-groups').exists({ count: 2 }, 'Renders correct number of groups');
-      assert.dom('.es-options .es-groups:nth-child(1) .es-group').hasText('Fruit');
-      assert.dom('.es-options .es-groups:nth-child(2) .es-group').hasText('Vegetable');
+      assert.dom('.es-options [data-test-group]').exists({ count: 2 }, 'Renders correct number of groups');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-group').hasText('Fruit');
+      assert.dom('.es-options [data-test-group]:nth-child(2) .es-group').hasText('Vegetable');
 
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option').exists({ count: 3 });
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option').hasText('Banana');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option').exists({ count: 3 });
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option').hasText('Banana');
 
-      assert.dom('.es-options .es-groups:nth-child(2) .es-option').exists({ count: 3 });
-      assert.dom('.es-options .es-groups:nth-child(2) .es-option').hasText('Cucumber');
+      assert.dom('.es-options [data-test-group]:nth-child(2) .es-option').exists({ count: 3 });
+      assert.dom('.es-options [data-test-group]:nth-child(2) .es-option').hasText('Cucumber');
     });
 
     test('selects an option from a group', async function (assert) {
@@ -2157,11 +2157,11 @@ module('Integration | Component | select', function (hooks) {
       }
 
       assert
-        .dom('.es-options .es-groups:nth-child(1) .es-option')
+        .dom('.es-options [data-test-group]:nth-child(1) .es-option')
         .doesNotHaveClass('es-highlight', 'No option in first group is highlighted');
 
       assert
-        .dom('.es-options .es-groups:nth-child(2) .es-option:nth-child(2)')
+        .dom('.es-options [data-test-group]:nth-child(2) .es-option:nth-child(2)')
         .hasClass('es-highlight', 'First option in second group is highlighted');
     });
 
@@ -2209,25 +2209,25 @@ module('Integration | Component | select', function (hooks) {
       await fillIn('input', 'an');
 
       assert.dom('.es-options').exists('Dropdown appears on search');
-      assert.dom('.es-options .es-groups').exists({ count: 2 }, 'Both groups still rendered during search');
-      assert.dom('.es-options .es-groups:nth-child(1) .es-group').hasText('Fruit');
-      assert.dom('.es-options .es-groups:nth-child(2) .es-group').hasText('Vegetable');
+      assert.dom('.es-options [data-test-group]').exists({ count: 2 }, 'Both groups still rendered during search');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-group').hasText('Fruit');
+      assert.dom('.es-options [data-test-group]:nth-child(2) .es-group').hasText('Vegetable');
 
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option').exists({ count: 2 });
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option:nth-child(2)').hasText('Banana');
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option:nth-child(3)').hasText('Orange');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option').exists({ count: 2 });
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option:nth-child(2)').hasText('Banana');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option:nth-child(3)').hasText('Orange');
 
-      assert.dom('.es-options .es-groups:nth-child(2) .es-option').exists({ count: 1 });
-      assert.dom('.es-options .es-groups:nth-child(2) .es-option:nth-child(2)').hasText('Eggplant');
+      assert.dom('.es-options [data-test-group]:nth-child(2) .es-option').exists({ count: 1 });
+      assert.dom('.es-options [data-test-group]:nth-child(2) .es-option:nth-child(2)').hasText('Eggplant');
 
       // Match options from a single group: Garlic
       await fillIn('input', 'gar');
 
-      assert.dom('.es-options .es-groups').exists({ count: 1 }, 'One group still rendered during search');
-      assert.dom('.es-options .es-groups:nth-child(1) .es-group').hasText('Vegetable');
+      assert.dom('.es-options [data-test-group]').exists({ count: 1 }, 'One group still rendered during search');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-group').hasText('Vegetable');
 
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option').exists({ count: 1 });
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option:nth-child(2)').hasText('Garlic');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option').exists({ count: 1 });
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option:nth-child(2)').hasText('Garlic');
     });
 
     test('highlights the first match while typing and selects it with Enter', async function (assert) {
@@ -2263,13 +2263,13 @@ module('Integration | Component | select', function (hooks) {
 
       assert.dom('.es-options .es-option .es-highlight').doesNotExist();
 
-      await triggerEvent('.es-options .es-groups:nth-child(1) .es-option:nth-child(2)', 'mouseenter');
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option:nth-child(2)').hasClass('es-highlight');
-      assert.dom('.es-options .es-groups:nth-child(2) .es-option:nth-child(2)').doesNotHaveClass('es-highlight');
+      await triggerEvent('.es-options [data-test-group]:nth-child(1) .es-option:nth-child(2)', 'mouseenter');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option:nth-child(2)').hasClass('es-highlight');
+      assert.dom('.es-options [data-test-group]:nth-child(2) .es-option:nth-child(2)').doesNotHaveClass('es-highlight');
 
-      await triggerEvent('.es-options .es-groups:nth-child(2) .es-option:nth-child(2)', 'mouseenter');
-      assert.dom('.es-options .es-groups:nth-child(1) .es-option:nth-child(2)').doesNotHaveClass('es-highlight');
-      assert.dom('.es-options .es-groups:nth-child(2) .es-option:nth-child(2)').hasClass('es-highlight');
+      await triggerEvent('.es-options [data-test-group]:nth-child(2) .es-option:nth-child(2)', 'mouseenter');
+      assert.dom('.es-options [data-test-group]:nth-child(1) .es-option:nth-child(2)').doesNotHaveClass('es-highlight');
+      assert.dom('.es-options [data-test-group]:nth-child(2) .es-option:nth-child(2)').hasClass('es-highlight');
     });
   });
 

@@ -537,7 +537,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       await fillIn('input', 'an');
 
-      let group = find('.es-options .es-groups');
+      let group = find('.es-options [data-test-group]');
       let element = findOption('Banana');
 
       assert.dom(group).includesText('Fruit');
@@ -545,7 +545,7 @@ module('Integration | Component | select-dropdown', function (hooks) {
 
       await fillIn('input', 'ana');
 
-      assert.strictEqual(find('.es-options .es-groups'), group);
+      assert.strictEqual(find('.es-options [data-test-group]'), group);
       assert.strictEqual(findOption('Banana'), element);
     });
 
