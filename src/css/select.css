@@ -162,13 +162,14 @@
    * A patch over where they meet squares the corners there and draws the line between them.
    * It is on the wrapper, as Safari would clip it inside the dropdown.
    * Only its corners are filled, to keep the options under it visible.
+   * It goes by `es-open` as well, as Firefox still matches `:has()` once the dropdown is removed.
    */
   .es-open > .es-control {
     border-color: #b3b3b3 #ccc;
     border-radius: 4px;
   }
 
-  .ember-select:has(.es-options > *)::after {
+  .es-open:has(.es-options > *)::after {
     background:
       linear-gradient(#e6e6e6, #e6e6e6) 0 2px / 100% 1px no-repeat,
       linear-gradient(#fff, #fff) 0 0 / 1px 100% no-repeat,
