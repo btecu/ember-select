@@ -2330,5 +2330,22 @@ module('Integration | Component | select', function (hooks) {
       assert.true(parseFloat(patch.top) < end, 'Patch starts before the dropdown ends');
       assert.true(parseFloat(patch.top) + parseFloat(patch.height) > end, 'Patch ends past the dropdown');
     });
+
+    test('removes the patch over the corners once the dropdown is closed', async function (assert) {
+      assert.expect(3);
+
+      await render(<template><Select @model={{FlatModel}} /></template>);
+      await click('.es-arrow');
+
+      assert.strictEqual(getComputedStyle(find('.ember-select'), '::after').content, '""');
+
+      await triggerKeyEvent('input', 'keydown', 'Escape');
+
+      assert.strictEqual(getComputedStyle(find('.ember-select'), '::after').content, 'none');
+
+      await fillIn('input', 'transparent');
+
+      assert.strictEqual(getComputedStyle(find('.ember-select'), '::after').content, 'none', 'Nothing to patch');
+    });
   });
 });
