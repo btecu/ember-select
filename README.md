@@ -69,6 +69,8 @@ Group example (`id` / `name` properties):
 import SelectDropdownGroup from 'ember-select/components/select-dropdown-group';
 ```
 
+Upgrading from an older version? See [UPGRADING.md](UPGRADING.md).
+
 
 ### Available actions
 #### onBlur()
