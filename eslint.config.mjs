@@ -119,4 +119,12 @@ export default defineConfig([
       },
     },
   },
+  {
+    files: ['tests/visual/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+      },
+    },
+  },
 ]);

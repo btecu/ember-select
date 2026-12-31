@@ -3,6 +3,9 @@ dist/
 dist-tests/
 tmp/
 
+# visual tests
+test-results/
+
 # npm/pnpm/yarn pack output
 *.tgz
 

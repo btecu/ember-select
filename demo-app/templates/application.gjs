@@ -35,6 +35,8 @@ export default class Application extends Component {
   @tracked picked = ['Azul', 'Verde'];
   @tracked dish = null;
   @tracked tag = '';
+  @tracked must = 'Rojo';
+  @tracked plain = 'Negro';
   @tracked clipped = null;
   @tracked disabled = true;
 
@@ -42,6 +44,8 @@ export default class Application extends Component {
   setCar = (value) => (this.car = value);
   setDish = (value) => (this.dish = value);
   setTag = (value) => (this.tag = value);
+  setMust = (value) => (this.must = value);
+  setPlain = (value) => (this.plain = value);
   setClipped = (value) => (this.clipped = value);
   toggle = () => (this.disabled = !this.disabled);
 
@@ -87,6 +91,18 @@ export default class Application extends Component {
         <h2>Free text</h2>
         <p>Value: {{this.tag}}</p>
         <Select @model={{colors}} @value={{this.tag}} @freeText={{true}} @onSelect={{this.setTag}} />
+      </section>
+
+      <section>
+        <h2>Required</h2>
+        <p>Selected: {{this.must}}</p>
+        <Select @model={{colors}} @value={{this.must}} @required={{true}} @onSelect={{this.setMust}} />
+      </section>
+
+      <section>
+        <h2>Not searchable</h2>
+        <p>Selected: {{this.plain}}</p>
+        <Select @model={{colors}} @value={{this.plain}} @canSearch={{false}} @onSelect={{this.setPlain}} />
       </section>
 
       <section>

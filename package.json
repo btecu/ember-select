@@ -29,13 +29,15 @@
     "lint:publish": "pnpm build && publint run --level error",
     "prepack": "rollup --config",
     "start": "vite dev",
-    "test": "vite build --mode=development --out-dir dist-tests && testem --file testem.cjs ci --port 0"
+    "test": "vite build --mode=development --out-dir dist-tests && testem --file testem.cjs ci --port 0",
+    "test:visual": "playwright test"
   },
   "dependencies": {
     "@embroider/addon-shim": "^1.11.0",
     "decorator-transforms": "^2.4.0"
   },
   "devDependencies": {
+    "@argos-ci/playwright": "^8.3.2",
     "@babel/core": "^8.1.9",
     "@babel/eslint-parser": "^8.1.8",
     "@babel/runtime": "^8.1.8",
@@ -47,6 +49,7 @@
     "@embroider/vite": "^1.8.6",
     "@eslint/js": "^10.0.1",
     "@glimmer/component": "^2.2.1",
+    "@playwright/test": "^1.66.1",
     "@rollup/plugin-babel": "^7.2.1",
     "babel-plugin-ember-template-compilation": "^4.0.2",
     "concurrently": "^10.1.0",

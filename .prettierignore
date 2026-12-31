@@ -8,6 +8,7 @@
 
 # misc
 /coverage/
+/test-results/
 pnpm-lock.yaml
 config/ember-cli-update.json
 *.yaml
