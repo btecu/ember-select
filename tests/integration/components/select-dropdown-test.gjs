@@ -634,6 +634,37 @@ module('Integration | Component | select-dropdown', function (hooks) {
       assert.dom('input').hasValue('Rojo');
     });
 
+    test('it passes the keys of a dropdown to the handler it registers, while open', async function (assert) {
+      assert.expect(2);
+
+      let keys = [];
+
+      class KeysDropdown extends Component {
+        constructor() {
+          super(...arguments);
+          this.args.updateDropdownKeyHandler((event) => keys.push(event.key));
+        }
+
+        <template>
+          <span class="es-option">Custom</span>
+        </template>
+      }
+
+      await render(<template><Select @dropdown={{KeysDropdown}} @model={{FlatModel}} /></template>);
+      await click('.es-arrow');
+
+      for (let key of ['ArrowDown', 'ArrowUp', 'Enter', 'Tab', 'Backspace']) {
+        await triggerKeyEvent('input', 'keydown', key);
+      }
+
+      assert.deepEqual(keys, ['ArrowDown', 'ArrowUp', 'Enter', 'Tab'], 'Other keys are not passed');
+
+      await triggerKeyEvent('input', 'keydown', 'Escape');
+      await triggerKeyEvent('input', 'keydown', 'Enter');
+
+      assert.deepEqual(keys, ['ArrowDown', 'ArrowUp', 'Enter', 'Tab'], 'Nothing is passed once closed');
+    });
+
     // The shape of an option was never documented, but it is all a subclass with its own template has to go by
     test('it lets a subclass render the options with its own template', async function (assert) {
       assert.expect(6);
