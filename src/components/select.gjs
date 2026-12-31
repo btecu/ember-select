@@ -345,7 +345,7 @@ export default class SelectComponent extends Component {
                   <span data-test-label>
                     {{if (get option this.labelKey) (get option this.labelKey) option}}
                   </span>
-                  ×
+                  {{unless @disabled "×"}}
                 </span>
               {{/each}}
             </span>
