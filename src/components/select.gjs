@@ -308,15 +308,11 @@ export default class SelectComponent extends Component {
       return this.setOption(this.args.value, true);
     }
 
-    if (this.isDirty) {
-      this.isDirty = false;
-    } else {
-      this.token = '';
+    this.token = '';
 
-      // Ensure the component hasn't been destroyed before updating
-      if (this.input) {
-        this.input.value = label;
-      }
+    // Ensure the component hasn't been destroyed before updating
+    if (this.input) {
+      this.input.value = label;
     }
 
     if (notify) {
@@ -364,10 +360,10 @@ export default class SelectComponent extends Component {
             readonly={{unless this.canSearch "readonly"}}
             type="text"
             value={{this.value}}
-            onblur={{this.blur}}
-            onfocus={{this.focus}}
-            oninput={{this.changeInput}}
-            onkeydown={{this.keydown}}
+            {{on "blur" this.blur}}
+            {{on "focus" this.focus}}
+            {{on "input" this.changeInput}}
+            {{on "keydown" this.keydown}}
           />
         </div>
 
